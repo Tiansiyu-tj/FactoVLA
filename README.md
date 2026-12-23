@@ -1,0 +1,12 @@
+# FactoVLA
+
+[Project website](https://tiansiyu-tj.github.io/FactoVLA/) · [中文演示](https://tiansiyu-tj.github.io/FactoVLA/?lang=zh)
+
+FactoVLA is a vision–language–action policy for robot manipulation. These paired simulation videos explore how a robot follows new combinations of instructions and transfers actions to new objects.
+
+- [PrimBind](https://tiansiyu-tj.github.io/FactoVLA/#primbind) covers new combinations, unseen action–object pairs, and both changes together.
+- [LIBERO-Goal+PRO](https://tiansiyu-tj.github.io/FactoVLA/#libero) compares demonstrated and new instructions on held-out layouts, including two- and three-stage manipulation tasks.
+
+Each video shows FactoVLA on the left and fully fine-tuned π₀.₅ on the right. Both receive the same instruction and start from the same scene. The clips are selected examples. See the [selection notes](https://tiansiyu-tj.github.io/FactoVLA/#method) for details.
+
+The project page is a static site. To preview it locally, serve the repository root with an HTTP server supporting byte ranges. The Inter and Manrope font licenses are included in [assets/fonts](assets/fonts).

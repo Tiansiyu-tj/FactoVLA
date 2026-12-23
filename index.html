@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>FactoVLA · Generalization in robotic manipulation</title>
+  <meta name="description" content="Watch FactoVLA recombine familiar actions, transfer them to new objects, and solve tasks of different lengths in PrimBind and LIBERO simulations.">
+  <meta name="theme-color" content="#090a0c">
+  <meta property="og:title" content="FactoVLA">
+  <meta property="og:description" content="New combinations, new action–object pairs and variable-length tasks. Paired simulation demos with π0.5.">
+  <meta property="og:image" content="assets/frames/hero.jpg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/frames/hero.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.8a1.6 1.6 0 0 1 2.4-1.4L21 10.6a1.6 1.6 0 0 1 0 2.8L8.4 20.6A1.6 1.6 0 0 1 6 19.2Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="5" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M12 5v14"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.25" ry="9.4"/><path d="M3 12h18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 10-11"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M4 10a8.35 8.35 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <g id="gripper">
+      <path d="M-9 0v12h18V0m-16 12v5h14v-5"/>
+      <rect x="-26" y="17" width="52" height="12" rx="3"/>
+      <path d="M-22 29v13l8 8v9h5V48l-7-8V29m38 0v13l-8 8v9H9V48l7-8V29"/>
+    </g>
+    <g id="block" stroke="currentColor">
+      <path d="M0-12 12-6V7L0 13-12 7V-6Z" fill="currentColor" fill-opacity=".16"/>
+      <path d="M-12-6 0 0 12-6M0 0v13"/>
+    </g>
+  </svg>
+  <a class="skip" href="#primbind" data-zh="跳到演示">Skip to demos</a>
+  <header id="mast">
+    <div class="frame mast-inner">
+      <a class="wordmark" href="#top"><img src="assets/mark.svg" alt="" width="32" height="32">FactoVLA</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#primbind">PrimBind</a>
+        <a href="#libero">LIBERO</a>
+        <a href="#real-robot" data-zh="真机演示">Real robot</a>
+        <a href="#method" data-zh="方法">Method</a>
+      </nav>
+      <div class="tools">
+        <button id="lang" lang="zh-CN"><svg><use href="#globe"/></svg><span>中文</span></button>
+        <button id="menu-button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="top" class="hero" aria-labelledby="title">
+      <div class="hero-shot">
+        <video playsinline muted loop preload="metadata" poster="assets/frames/hero.jpg" src="assets/video/hero.mp4" aria-label="FactoVLA picking up a yellow cube and placing it on the green target in simulation"></video>
+      </div>
+      <div class="frame hero-inner">
+        <div class="intro">
+          <div class="eyebrow" data-zh="视觉 · 语言 · 动作模型">Vision–Language–Action</div>
+          <h1 id="title">FactoVL<span>A</span></h1>
+          <p data-zh="让机器人把熟悉的动作应用到新物体，重新组合技能，完成不同长度的任务。">A robot policy that generalizes to new skill combinations, new action–object pairs, and tasks of different lengths.</p>
+          <div class="actions">
+            <button class="primary" id="watch"><svg><use href="#play"/></svg><span data-zh="观看演示">Watch demos</span></button>
+            <a href="#primbind" class="compare"><svg><use href="#split"/></svg><span data-zh="对比 π₀.₅">Compare with π₀.₅</span></a>
+          </div>
+        </div>
+        <button id="motion" class="round" aria-label="Pause"><svg><use href="#pause"/></svg></button>
+        <div class="directory" aria-label="Simulation demos">
+          <a href="#composition"><img src="assets/frames/cue-composition.jpg" alt=""><span><small>PrimBind</small><b data-zh="组合泛化">Compositional</b></span></a>
+          <a href="#atomic"><img src="assets/frames/cue-atomic.jpg" alt=""><span><small>PrimBind</small><b data-zh="原子泛化">Atomic</b></span></a>
+          <a href="#joint"><img src="assets/frames/cue-joint.jpg" alt=""><span><small>PrimBind</small><b data-zh="原子＋组合泛化">Atomic + compositional</b></span></a>
+          <a href="#dbs"><img src="assets/frames/cue-dbs.jpg" alt=""><span><small>LIBERO-Goal+PRO</small><b data-zh="变长任务泛化">Variable length</b></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="primbind" class="suite frame" aria-label="PrimBind">
+      <div class="suite-header">
+        <div class="eyebrow" data-zh="PrimBind · 仿真">PrimBind · Simulation</div>
+        <h2 data-zh="换一种组合，换一个物体。">New combinations. New objects.</h2>
+        <p data-zh="PrimBind 的示范只覆盖 8 条指令。我们挑选了 3 条没有完整示范的指令，让两种策略从相同的初始场景出发。">PrimBind demonstrations cover eight instructions. These three use combinations or action–object pairs missing from those demonstrations. Both policies start from the same scene.</p>
+      </div>
+      <div class="comparison" data-cases="composition atomic joint"></div>
+    </section>
+    <section id="libero" class="suite frame" aria-label="LIBERO-Goal+PRO">
+      <div class="suite-header">
+        <div class="eyebrow" data-zh="LIBERO-Goal+PRO · 仿真">LIBERO-Goal+PRO · Simulation</div>
+        <h2 data-zh="指令变了，动作也随之改变。">One kitchen. Different task lengths.</h2>
+        <p data-zh="同一厨房布局下，奶油奶酪可以放到碗上、盘上、炉灶上或柜顶。指令多了开抽屉的要求，机器人也要相应调整动作顺序。">In the same kitchen layout, FactoVLA takes the cream cheese to the bowl, plate, stove or cabinet. Other instructions ask it to open a drawer before picking up an object.</p>
+      </div>
+      <div class="comparison" data-cases="dbs short cp ct length g3 g6">
+        <div class="library">
+          <div class="groups" role="group" aria-label="LIBERO-Goal+PRO">
+            <button data-group="unseen"><span>Non-ID</span> <small>5</small></button>
+            <button data-group="id"><span>ID</span> <small>2</small></button>
+          </div>
+          <p class="group-note"></p>
+          <div class="choices"></div>
+        </div>
+      </div>
+    </section>
+    <section id="real-robot" class="suite frame" aria-labelledby="robot-title">
+      <div class="suite-header">
+        <div class="eyebrow" id="robot-title" data-zh="真机演示">Real-robot demos</div>
+        <h2 lang="en">Coming soon</h2>
+      </div>
+      <div class="robot-slots">
+        <div class="robot-slot">
+          <svg viewBox="0 0 200 108" aria-hidden="true">
+            <use href="#gripper" x="57" y="5"/>
+            <path class="trajectory" d="M77 62q48-38 70 14"/>
+            <use href="#block" x="57" y="74" color="#ff8580"/>
+            <ellipse cx="148" cy="88" rx="25" ry="7" stroke="#6bdfa0"/>
+          </svg>
+          <h3 data-zh="组合泛化">Compositional generalization</h3>
+        </div>
+        <div class="robot-slot">
+          <svg viewBox="0 0 200 108" aria-hidden="true">
+            <use href="#gripper" x="100" y="5"/>
+            <use href="#block" transform="translate(100 61) scale(.74)" color="#ffd957"/>
+            <path class="trajectory" d="M100 76v13"/>
+            <ellipse cx="100" cy="94" rx="25" ry="7" stroke="#ffd957"/>
+          </svg>
+          <h3 data-zh="原子泛化">Atomic generalization</h3>
+        </div>
+        <div class="robot-slot">
+          <svg viewBox="0 0 200 108" aria-hidden="true">
+            <use href="#gripper" x="44" y="20"/>
+            <use href="#block" x="72" y="79" color="#79aaff"/>
+            <path class="trajectory" d="M93 86h33"/>
+            <ellipse cx="154" cy="86" rx="25" ry="7" stroke="#ffd957"/>
+          </svg>
+          <h3 data-zh="原子＋组合泛化">Atomic + compositional</h3>
+        </div>
+      </div>
+    </section>
+    <section id="method" class="method">
+      <div class="frame">
+        <div class="method-grid">
+          <div>
+            <div class="eyebrow" data-zh="方法">Method</div>
+            <h2 data-zh="动作与目标分开学。">Separate the action from its target.</h2>
+            <p data-zh="示范里，机器人只推过黄块，却抓过其他颜色的方块。FactoVLA 把“怎么抓”和“抓哪一个”分开学习，让抓取动作迁移到黄块上。">In the demonstrations, the robot only pushed the yellow cube. It learned to pick up cubes of other colors. FactoVLA learns how to pick separately from which cube to pick, so it can apply the action to yellow.</p>
+            <p data-zh="动作分支学习可复用的运动，状态分支在画面里定位物体和目标区。训练时，模型还会对照只改动物体或目标的指令，学习哪些动作需要随之改变。">One stream learns reusable motions. A second locates the object and destination in the scene. During training, edited instructions teach the policy which parts of a motion should change when a target changes.</p>
+          </div>
+          <figure>
+            <div class="diagram"><img src="assets/frames/grasp.jpg" alt="The gripper lifting the yellow cube in PrimBind" loading="lazy"><span class="object-tag" data-zh="物体">Object</span><span class="goal-tag" data-zh="目标区">Destination</span></div>
+            <figcaption data-zh="抓起黄色方块，放到绿色区域。">Pick the yellow cube and place it in the green region.</figcaption>
+          </figure>
+        </div>
+        <details>
+          <summary data-zh="演示如何筛选与回放？">How were these examples selected?</summary>
+          <div class="notes">
+            <p data-zh="每组视频使用相同指令和初始场景。ID 指令在两个模型的训练中都有完整示范，所选案例中双方都成功。非 ID 指令在两方训练中都没有完整示范，所选案例中 FactoVLA 成功，全参数微调的 π₀.₅ 未完成。每条视频展示一个具体试次。">Each pair starts from the same scene with the same instruction. Both models saw demonstrations of the ID instructions and succeeded in the selected examples. Neither had full demonstrations of the non-ID instructions. In these examples FactoVLA succeeds and fully fine-tuned π₀.₅ does not. Each video represents one trial.</p>
+            <p data-zh="在 PrimBind 上，FactoVLA 和 π₀.₅ 用相同的 400 条示范各训练了 2 万步。每类先筛出 4 条候选，再比较机械臂末端沿单位路径的加加速度，选最平顺的一条。原子＋组合属于原子泛化。">On PrimBind, FactoVLA and π₀.₅ trained for 20,000 updates on the same 400 demonstrations. We shortlisted four successes per category and chose the smoothest by end-effector jerk per unit distance. The combined case is a subset of atomic generalization.</p>
+            <p data-zh="在 LIBERO-Goal+PRO 上，两种方法都用每条训练指令 25 条示范训练了 1.2 万步。这里选取 2 条 ID 和 5 条非 ID 指令。我们逐个仿真子步核对接触记录，确认 FactoVLA 的机械臂和它操作的物体都没有碰到无关的可移动物品。">On LIBERO-Goal+PRO, both policies trained for 12,000 updates with 25 demonstrations per training instruction. We selected two ID and five non-ID instructions. At every simulation substep, we checked that neither the FactoVLA arm nor the object it moved touched an unrelated movable item.</p>
+            <p data-zh="开抽屉后把碗放上炉灶的案例使用了另一组在相同示范上训练的 FactoVLA 权重。训练示范涵盖两阶段抓放和三阶段开抽屉抓放。这里展示的是这两种长度下的新指令组合。">The task of opening the drawer and placing the bowl on the stove uses a separate FactoVLA checkpoint trained on the same demonstrations. Training includes both two-stage and three-stage tasks. These examples show how the policy follows new instructions at both lengths.</p>
+            <p data-zh="每组对照按原始动作回放，共用 20 Hz 时间轴。先结束的一侧停留在末帧。首屏采用同一条抓取轨迹的特写和独立灯光。集锦以两倍速播放。">Each comparison replays the recorded actions on a shared 20 Hz timeline. The shorter clip holds its final frame. The opening shot uses a close-up camera and studio lighting on the same yellow-cube trajectory. Highlights play at twice real time.</p>
+          </div>
+        </details>
+        <footer>
+          <a class="wordmark" href="#top"><img src="assets/mark.svg" alt="" width="28" height="28">FactoVLA</a>
+          <a href="#top" data-zh="返回顶部">Back to top</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="film-wrap">
+      <button class="round dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+      <video controls playsinline muted preload="none" src="assets/video/highlights.mp4"></video>
+      <div class="film-caption">
+        <div class="eyebrow" data-zh="仿真集锦 · 2 倍速">Simulation highlights · 2×</div>
+        <h2 id="film-title"></h2>
+        <p id="film-task"></p>
+        <div id="chapters"></div>
+        <a class="compare" id="film-compare" href="#composition"><svg><use href="#split"/></svg><span data-zh="对比 π₀.₅">Compare with π₀.₅</span></a>
+      </div>
+    </div>
+  </dialog>
+  <template id="player">
+    <div class="tabs"></div>
+    <div class="case-heading" aria-live="polite">
+      <h3></h3>
+      <p class="explanation"></p>
+    </div>
+    <div class="player">
+      <div class="pair">
+        <video playsinline preload="none" muted loop></video>
+        <div class="labels">
+          <div><strong>FactoVLA</strong><span class="ok"><svg><use href="#check"/></svg><span data-zh="成功">Success</span></span></div>
+          <div><strong>π₀.₅ <em data-zh="全参数微调">Full FT</em></strong><span class="outcome miss"><svg><use href="#close"/></svg><span></span></span></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="toggle"><svg><use href="#play"/></svg></button>
+        <button class="replay" aria-label="Replay"><svg><use href="#repeat"/></svg></button>
+        <span class="time"></span>
+        <input type="range" min="0" max="1" step=".05" value="0" aria-label="Seek">
+        <span class="duration"></span>
+        <button class="speed">2×</button>
+        <button class="expand" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+      </div>
+    </div>
+    <div class="takeaway">
+      <p></p>
+      <button class="moment"><svg><use href="#target"/></svg><span></span></button>
+    </div>
+  </template>
+</body>
+</html>
