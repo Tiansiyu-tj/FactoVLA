@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FactoVLA · 训练示范与泛化测试</title>
-<meta name="description" content="对照 12 段机器人仿真视频，查看 PrimBind 与 LIBERO-Goal+PRO 的训练示范和泛化测试。">
+<meta name="description" content="对照 13 段机器人仿真视频，查看 PrimBind 与 LIBERO-Goal+PRO 的训练示范和泛化测试。">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <style>@font-face{font-family:Inter;src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--paper:#faf9f5;--ink:#191a1d;--muted:#50545b;--edge:#d8d8d5;--yellow:#ffda55;--green:#00675c}
@@ -105,7 +105,11 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
   #pb .row .tags{display:inline-block;margin-right:10px;font-size:11.4px}
   #pb .row p{margin-top:3px;font-size:12.6px;line-height:1.5}
   #pb .comment{margin-top:10px}
-  #lb .row{grid-template-columns:80px 1fr 73px;gap:14px;padding-block:6px}
+  #lb .row{grid-template-columns:69px 1fr 72px;gap:12px;padding-block:5px}
+  #lb .heading{margin-top:12px}
+  #lb .note{margin:3px 0 6px}
+  #lb .training{padding-block:10px}
+  #pb .row{padding-block:12px}
   #lb .row .tags{margin-right:10px;display:inline-block;font-size:11.4px}
   #lb .row h3{display:inline;font-size:14px}
   #lb .row p{margin-top:2px;font-size:12.7px;line-height:1.5}
@@ -118,7 +122,7 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
 <nav aria-label="导览"><a href="#pb">PrimBind</a><a href="#lb">LIBERO</a><a href="../?lang=zh">演示首页 ↗</a></nav>
 </header></div>
 <main class="wrap">
-<div class="intro screen"><div class="eyeline">仿真演示导览　/　12 段视频</div>
+<div class="intro screen"><div class="eyeline">仿真演示导览　/　13 段视频</div>
 <h1>训练时见过什么，<span>测试时改变了什么？</span></h1>
 <p>点击任一行，直接观看同一条指令、同一初始场景下的两次执行。左侧是 FactoVLA，右侧是全参数微调的 π₀.₅。两种方法在每个基准上使用相同的示范数据。</p></div>
 <section class="block" id="pb">
@@ -148,14 +152,19 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
         <span class="poster"><img width="340" height="236" src="../assets/frames/cue-push-yellow.jpg" alt=""></span>
         <div class="copy"><span class="tags">组合泛化 · Push</span><h3>把黄块推入红区</h3><p>训练时黄块只推到黄区。FactoVLA 把黄块完整推入红区，π₀.₅ 未将黄块全部推入。</p></div>
         <span class="play"><i></i>看视频</span></a></div>
-<p class="comment"><b>怎么看原子泛化？</b>　对照三段推动。红块和黄块只换目标区。蓝块在训练时从未被推过，模型还要把“推”迁移到新的物体上。</p>
+<p class="comment"><b>怎么看原子泛化？</b>　红块和黄块只换目标区。蓝块在训练时从未被推过，机器人还要把推动动作迁移到蓝块上。</p>
 <p class="comment print">每段视频都来自一次配对试验。双方以相同指令和初态开始，随后各自闭环执行。ID 示例双方均成功，未示范的指令选取 FactoVLA 成功、π₀.₅ 未完成的试次。</p>
 </section>
 <section class="block" id="lb">
 
 <div class="section-title"><h2><span>02</span>LIBERO-Goal+PRO</h2><div class="section-count">8 条训练指令　·　200 条示范</div></div>
-<p class="scope">每条指令有 25 条示范，两种策略各训练 12,000 步。ID 指令有完整示范，测试时换用留出的布局。Non-ID 指令在双方的微调数据中都没有完整示范。</p>
+<p class="scope">每条指令有 25 条示范，两种策略各训练 12,000 步。ID 指令有完整示范，测试时换用新场景。Non-ID 指令在双方的微调数据中都没有完整示范。</p>
 
+<div class="heading">单阶段　·　推动（LIBERO-Pro Object）</div>
+<div class="list"><a class="row seen" data-task="g5" href="../?lang=zh#g5" aria-label="观看把盘子推到炉灶前的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/pick-g5.jpg" alt=""></span>
+        <div class="copy"><span class="tags">G5 · ID</span><h3>把盘子推到炉灶前</h3><p>换成黄边盘，指令不变。双方都推到位，未碰其他物品。按原生目标连续满足 5 步计分。</p></div>
+        <span class="play"><i></i>看视频</span></a></div>
 <div class="heading">两阶段　·　抓取、放置</div>
 <p class="note">四段视频的初始场景完全相同。抓的都是奶油奶酪，只有目的地发生变化。</p>
 <div class="list"><a class="row seen" data-task="g6" href="../?lang=zh#g6" aria-label="观看奶油奶酪放到碗上的对照视频">
@@ -188,7 +197,7 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
         <span class="poster"><img width="340" height="236" src="../assets/frames/pick-dbs.jpg" alt=""></span>
         <div class="copy"><span class="tags">DBS · Non-ID</span><h3>开顶层抽屉，把碗放到炉灶上</h3><p>与 G3 初态相同。开屉后，FactoVLA 把碗放上炉灶，π₀.₅ 把碗放进抽屉。</p></div>
         <span class="play"><i></i>看视频</span></a></div>
-<p class="comment"><b>如何理解变长任务？</b>　训练中已有两阶段和三阶段示范。这里考察模型能否根据新指令增减开抽屉这一步，并完成新的物体与目标组合。DBS 使用同一批示范训练出的另一组 FactoVLA 权重。</p>
+<p class="comment"><b>如何理解变长任务？</b>　训练中已有两阶段和三阶段示范。这里考察模型能否根据新指令增减开抽屉这一步，并完成新的物体与目标组合。G5 和 DBS 使用同一批示范训练出的另一组 FactoVLA 权重。</p>
 </section>
 </main>
 <div class="topbar screen"><div class="wrap bottom"><span>每段是一次精选试验。ID 示例双方都成功，未示范指令选取 FactoVLA 成功、π₀.₅ 未完成的试次。</span><a href="../?lang=zh#method">查看方法与选片说明 ↗</a></div></div>

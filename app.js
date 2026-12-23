@@ -58,6 +58,13 @@ const cases = {
     finding: ['Both open the drawer. FactoVLA moves the bowl to the stove. π₀.₅ puts it in the drawer.', '两者都打开了抽屉。FactoVLA 把碗放到炉灶上，π₀.₅ 把碗放进了抽屉。'],
     moment: 9.0, frames: 179, duration: 17.55
   },
+  g5: {
+    label: ['Push plate', '推盘子到炉灶前'], code: 'G5', stages: 1, group: 'id',
+    prompt: ['Push the plate to the front of the stove.', '把盘子推到炉灶前。'],
+    why: ['LIBERO-Pro Object keeps the demonstrated instruction and changes the plate to one with a yellow rim.', 'LIBERO-Pro Object 沿用训练时的推动指令，把盘子换成了黄边盘。'],
+    finding: ['Both policies push the plate to the stove front without disturbing the bowl, cream cheese or bottle.', '双方都把盘子推到炉灶前，全程没有碰到碗、奶酪或酒瓶。'],
+    moment: 7.9, duration: 7.95
+  },
   g6: {
     label: ['Cheese on bowl', '奶酪放到碗上'], code: 'G6', stages: 2, group: 'id',
     prompt: ['Put the cream cheese on the bowl.', '把奶油奶酪放到碗上。'],
@@ -95,7 +102,7 @@ const reel = $('video', film)
 const names = ['composition','atomic','push-red','joint','short','g3','dbs']
 const groupNotes = {
   unseen: ['New instructions on held-out layouts', '封存测试 · 未示范指令'],
-  id: ['Demonstrated instructions on new layouts', '封存测试 · 已示范指令']
+  id: ['Demonstrated instructions in new scenes', '新场景 · 已示范指令']
 }
 const groupOf = id => cases[id].group || 'unseen'
 function stages(entry) {
