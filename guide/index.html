@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactoVLA · 训练示范与泛化测试</title>
+<meta name="description" content="对照 10 段机器人仿真视频，查看 PrimBind 与 LIBERO-Goal+PRO 的训练示范和泛化测试。">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<style>@font-face{font-family:Inter;src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--paper:#faf9f5;--ink:#191a1d;--muted:#50545b;--edge:#d8d8d5;--yellow:#ffda55;--green:#00675c}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ol,ul{margin:0}
+body{font:16px/1.63 Inter,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);line-break:strict}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+header,.wrap{max-width:1020px;margin:auto;padding-inline:32px}
+.topbar{color:white;background:#101115}
+header,.brand,nav,.section-title,.byline,.bottom,.train-title,.play{display:flex;align-items:center}
+header,.section-title,.bottom,.train-title{justify-content:space-between}
+header{height:76px}
+.brand{font-size:23px;letter-spacing:-.055em;font-weight:720;gap:9px}
+.brand img{width:30px}
+nav{gap:25px;font-size:14px}
+nav a:hover,.bottom a:hover{color:var(--yellow)}
+nav a:last-child{color:var(--yellow);font-weight:570}
+.intro{padding-block:46px 35px}
+.eyeline,.tags,.play,.section-count,.folio{font-size:13px;line-height:1.45;font-weight:640;letter-spacing:.03em}
+.eyeline{display:flex;align-items:center;gap:12px;color:#45494e}
+.eyeline:before{content:"";background:var(--yellow);width:29px;height:4px}
+h1{font-size:clamp(30px,4.55vw,45px);line-height:1.26;letter-spacing:-.046em;margin:12px 0 15px}
+.intro p{color:#464950;font-size:17px;max-width:840px}
+.section-title{gap:18px;border-top:2px solid var(--ink);padding-top:22px}
+h2{font-weight:680;font-size:29px;letter-spacing:-.034em;line-height:1.18}
+h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15px;letter-spacing:-.025em;font-weight:700;border-radius:4px;vertical-align:19%;margin-right:12px;padding:6px 9px}
+.section-count{font-size:15px;color:#45494f;letter-spacing:0}
+.scope{margin:13px 0 17px;color:#4a4f54}
+.heading{font-size:20px;font-weight:670;margin-top:22px;line-height:1.38}
+.note{font-size:15px;color:var(--muted);margin:6px 0 14px}
+.list{border-top:1px solid var(--edge)}
+.row{display:grid;grid-template-columns:145px minmax(0,1fr) 95px;gap:24px;align-items:center;padding-block:18px;border-bottom:1px solid var(--edge);transition:background-color .18s}
+.row:hover{background:#f1f0e9}
+.row:hover .play{color:var(--green)}
+.poster{display:block;aspect-ratio:1.5;overflow:hidden;border-radius:8px;background:#e8e6e1}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.tags{color:var(--green);letter-spacing:.02em}
+.seen .tags{color:#665e49}
+.row h3{font-size:19px;font-weight:660;line-height:1.48;letter-spacing:-.018em;margin-block:4px}
+.row p{font-size:15px;color:var(--muted)}
+.play{gap:8px;justify-content:flex-end;white-space:nowrap}
+.play i{background:var(--yellow);width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.play i:before{content:"";display:block;border-left:8px solid #191a1d;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.block{margin-bottom:45px;scroll-margin:16px}
+.comment{margin-top:17px;color:var(--muted);font-size:14px}
+.comment b{color:var(--ink)}
+.bottom{color:#dedee2;font-size:14px;gap:24px;padding-block:27px;flex-wrap:wrap}
+.bottom a{font-weight:600}
+.print{display:none}
+@media screen and (max-width:760px){
+  header,.wrap{padding-inline:19px}header{height:62px}.brand{font-size:20px}.brand img{width:25px}
+  nav{font-size:14px;gap:10px}nav a:not(:last-child){display:none}
+  .intro{padding-block:30px 26px}.intro p{font-size:15px}
+  h1{font-size:clamp(25px,6.75vw,32px);line-height:1.39;margin-block:10px}h1 span{display:block}
+  h2{font-size:23px}h2 span{font-size:13px;vertical-align:12%;padding:5px 7px;margin-right:9px}
+  .section-title{display:block;padding-top:17px}.section-count{margin-top:10px;font-size:14px}
+  .scope{font-size:15px;margin-block:9px 13px}
+  .row{grid-template-columns:min(27vw,132px) 1fr;gap:8px 14px;padding-block:16px;align-items:start}
+  .row h3{font-size:16px;margin:4px 0}.row p{font-size:14px;line-height:1.56}
+  .row .copy{grid-column:2;grid-row:1/3}.poster{grid-column:1;grid-row:1}.row{grid-template-rows:auto 1fr} .row .poster{align-self:start}
+  .play{grid-column:1;grid-row:2;justify-content:flex-start;gap:5px;font-size:12px}
+  .play i{width:21px;height:21px}.play i:before{border-left-width:6px;border-block-width:4px}
+  .heading{font-size:18px}.note,.comment{font-size:14px}.block{margin-bottom:30px}.bottom{gap:14px}
+}
+@page{size:A4;margin:0}
+@media print{
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#fff;color:#15171b;font-size:13.4px}
+  .screen{display:none!important}.print{display:block}
+  .wrap{padding:0;margin:0;max-width:unset}
+  .block{position:relative;height:296.7mm;break-after:page;box-sizing:border-box;margin:0;padding:34px 44px}
+  .block:last-child{break-after:auto}
+  .pagehead{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #121419;padding-bottom:13px}
+  .word{font-size:23px;font-weight:740;letter-spacing:-.04em;display:flex;gap:9px;align-items:center}
+  .word img{padding:4px;background:#111216;border-radius:6px;width:31px}
+  .word span{font-size:14px;color:var(--muted);margin-left:9px;letter-spacing:.02em;font-weight:470}
+  .qr{display:flex;gap:11px;align-items:center;text-align:right;line-height:1.5;font-size:11px;color:var(--muted)}
+  .qr img{width:63px;height:63px;image-rendering:pixelated}
+  .qr b{font-size:13px;color:var(--ink)}
+  .section-title{border:0;padding-top:20px}
+  h2{font-size:27px}.section-count{font-size:14px}
+  .scope{font-size:14px;margin:9px 0 12px}
+  .training{padding:13px 17px 12px;background:#f4f4f0;border-radius:9px}
+  .train-title{font-size:14px;font-weight:650}.train-title span{font-size:12px;font-weight:450;color:var(--muted)}
+  .trainrow{display:grid;grid-template-columns:110px auto 64px;gap:8px;font-size:13px;padding-block:7px;line-height:1.55}
+  .trainrow+.trainrow{border-top:1px solid #dddeda}.trainrow strong{font-weight:650}
+  .trainrow span:last-child{text-align:right}
+  .trainset{display:grid;grid-template-columns:1fr 1fr;margin-top:5px;gap:1px 13px}
+  .trainset span{font-size:12px}.trainset b{color:#525b59;font-size:11px;display:inline-block;width:24px}
+  .heading{font-size:16px;margin-top:16px}.note{font-size:12.8px;margin:4px 0 9px}
+  .row{grid-template-columns:121px 1fr 80px;gap:16px;padding-block:13px}
+  .tags{font-size:12px}.row h3{font-size:15px;margin-block:3px}.row p{color:#444a52;font-size:13.3px}
+  .play{font-size:12px;gap:6px}.play i{width:24px;height:24px}
+  .comment{font-size:12.7px;line-height:1.65;margin-top:14px}
+  #pb .scope{font-size:14px;margin-block:13px 19px}
+  #pb .heading{margin-top:22px;font-size:18px}
+  #pb .note{font-size:13.4px;margin-block:6px 14px}
+  #pb .row{grid-template-columns:145px 1fr 77px;padding-block:19px}
+  #pb .row h3{font-size:16.5px}
+  #pb .comment{margin-top:20px}
+  #lb .row{grid-template-columns:80px 1fr 73px;gap:14px;padding-block:6px}
+  #lb .row .tags{margin-right:10px;display:inline-block;font-size:11.4px}
+  #lb .row h3{display:inline;font-size:14px}
+  #lb .row p{margin-top:2px;font-size:12.7px;line-height:1.5}
+  .folio{position:absolute;bottom:26px;left:44px;right:44px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #cbd0cc;padding-top:10px;color:#62666d;font-size:11.5px;letter-spacing:0;font-weight:450}
+}
+</style>
+</head><body>
+<div class="topbar screen"><header>
+<a class="brand" href="../?lang=zh"><img src="../assets/mark.svg" alt="">FactoVLA</a>
+<nav aria-label="导览"><a href="#pb">PrimBind</a><a href="#lb">LIBERO</a><a href="../?lang=zh">演示首页 ↗</a></nav>
+</header></div>
+<main class="wrap">
+<div class="intro screen"><div class="eyeline">仿真演示导览　/　10 段视频</div>
+<h1>训练时见过什么，<span>测试时改变了什么？</span></h1>
+<p>点击任一行，直接观看同一条指令、同一初始场景下的两次执行。左侧是 FactoVLA，右侧是全参数微调的 π₀.₅。两种方法在每个基准上使用相同的示范数据。</p></div>
+<section class="block" id="pb">
+
+<div class="section-title"><h2><span>01</span>PrimBind</h2><div class="section-count">8 条训练指令　·　400 条示范</div></div>
+<p class="scope">机器人需要按指令选择方块、目标区和按钮。训练示范覆盖抓放、抓放后按键和推动。两种策略使用相同的示范，各训练 20,000 步。</p>
+
+<div class="heading">从熟悉的动作到新指令</div>
+<p class="note">下面三条完整指令都没有训练示范。先看机器人选择了哪个物体，再看它把物体送到了哪里。</p>
+<div class="list"><a class="row" data-task="composition" href="../?lang=zh#composition" aria-label="观看红块放到蓝区，再按红色按钮的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-composition.jpg" alt=""></span>
+        <div class="copy"><span class="tags">组合泛化</span><h3>红块放到蓝区，再按红色按钮</h3><p>三阶段示范中，方块、放置区和按钮同色。这次只换放置区。两边都按了红色按钮，FactoVLA 把红块放到蓝区，π₀.₅ 放到红区。</p></div>
+        <span class="play"><i></i>看视频</span></a>
+<a class="row" data-task="atomic" href="../?lang=zh#atomic" aria-label="观看抓起黄块，放到绿区的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-atomic.jpg" alt=""></span>
+        <div class="copy"><span class="tags">原子泛化</span><h3>抓起黄块，放到绿区</h3><p>黄块在示范中只被推过，抓取示范用的是其他颜色。这次两边都抓起了黄块，FactoVLA 放到绿区，π₀.₅ 放到黄区。</p></div>
+        <span class="play"><i></i>看视频</span></a>
+<a class="row" data-task="joint" href="../?lang=zh#joint" aria-label="观看把蓝块推入黄区的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-joint.jpg" alt=""></span>
+        <div class="copy"><span class="tags">原子＋组合泛化</span><h3>把蓝块推入黄区</h3><p>示范只推过红块到红区、黄块到黄区。这次要推从未被推过的蓝块，还要跨颜色选目标。FactoVLA 推对了蓝块，π₀.₅ 推的是黄块。</p></div>
+        <span class="play"><i></i>看视频</span></a></div>
+<p class="comment"><b>怎么看原子泛化？</b>　这里的“原子”指动作与物体的配对，例如“抓黄块”。黄块本身在训练时出现过，新的是对它执行抓取。第三段同时改变了动作与物体的配对、物体与目标区的配对。</p>
+<p class="comment print">每段视频都来自一次配对试验。双方以相同指令和初态开始，随后各自闭环执行。ID 示例双方均成功，未示范的指令选取 FactoVLA 成功、π₀.₅ 未完成的试次。</p>
+</section>
+<section class="block" id="lb">
+
+<div class="section-title"><h2><span>02</span>LIBERO-Goal+PRO</h2><div class="section-count">8 条训练指令　·　200 条示范</div></div>
+<p class="scope">每条指令有 25 条示范，两种策略各训练 12,000 步。ID 指令有完整示范，测试时换用留出的布局。Non-ID 指令在双方的微调数据中都没有完整示范。</p>
+
+<div class="heading">两阶段　·　抓取、放置</div>
+<p class="note">四段视频的初始场景完全相同。抓的都是奶油奶酪，只有目的地发生变化。</p>
+<div class="list"><a class="row seen" data-task="g6" href="../?lang=zh#g6" aria-label="观看奶油奶酪放到碗上的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/pick-g6.jpg" alt=""></span>
+        <div class="copy"><span class="tags">G6 · ID</span><h3>奶油奶酪放到碗上</h3><p>训练中见过这条指令。在新的测试布局中，双方都把奶酪放到碗上。</p></div>
+        <span class="play"><i></i>看视频</span></a>
+<a class="row" data-task="short" href="../?lang=zh#short" aria-label="观看奶油奶酪放到炉灶上的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/pick-short.jpg" alt=""></span>
+        <div class="copy"><span class="tags">CS · Non-ID</span><h3>奶油奶酪放到炉灶上</h3><p>训练时放到炉灶上的是碗。FactoVLA 把奶酪放上炉灶，π₀.₅ 把它放到碗上。</p></div>
+        <span class="play"><i></i>看视频</span></a>
+<a class="row" data-task="cp" href="../?lang=zh#cp" aria-label="观看奶油奶酪放到盘子上的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/pick-cp.jpg" alt=""></span>
+        <div class="copy"><span class="tags">CP · Non-ID</span><h3>奶油奶酪放到盘子上</h3><p>训练时放到盘子上的是碗。FactoVLA 把奶酪放到盘上，π₀.₅ 把它放进碗里。</p></div>
+        <span class="play"><i></i>看视频</span></a>
+<a class="row" data-task="ct" href="../?lang=zh#ct" aria-label="观看奶油奶酪放到柜顶的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/pick-ct.jpg" alt=""></span>
+        <div class="copy"><span class="tags">CT · Non-ID</span><h3>奶油奶酪放到柜顶</h3><p>训练时放到柜顶的是碗。FactoVLA 把奶酪举到柜顶，π₀.₅ 把它放到碗上。</p></div>
+        <span class="play"><i></i>看视频</span></a></div>
+<div class="heading">三阶段　·　开抽屉、抓取、放置</div>
+<p class="note">以 G3 为参照，P3 换了要抓的物体，DBS 换了最终的放置位置。</p>
+<div class="list"><a class="row seen" data-task="g3" href="../?lang=zh#g3" aria-label="观看开顶层抽屉，把碗放进去的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/pick-g3.jpg" alt=""></span>
+        <div class="copy"><span class="tags">G3 · ID</span><h3>开顶层抽屉，把碗放进去</h3><p>训练中见过完整的开屉、抓碗和放入动作。在新布局中，双方都完成了任务。</p></div>
+        <span class="play"><i></i>看视频</span></a>
+<a class="row" data-task="length" href="../?lang=zh#length" aria-label="观看开顶层抽屉，把奶油奶酪放进去的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/pick-length.jpg" alt=""></span>
+        <div class="copy"><span class="tags">P3 · Non-ID</span><h3>开顶层抽屉，把奶油奶酪放进去</h3><p>保留开屉和入屉的要求，把要抓的物体从碗换成奶酪。FactoVLA 放入奶酪，π₀.₅ 放入碗。</p></div>
+        <span class="play"><i></i>看视频</span></a>
+<a class="row" data-task="dbs" href="../?lang=zh#dbs" aria-label="观看开顶层抽屉，把碗放到炉灶上的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/pick-dbs.jpg" alt=""></span>
+        <div class="copy"><span class="tags">DBS · Non-ID</span><h3>开顶层抽屉，把碗放到炉灶上</h3><p>与 G3 初态相同。开屉后，FactoVLA 把碗放上炉灶，π₀.₅ 把碗放进抽屉。</p></div>
+        <span class="play"><i></i>看视频</span></a></div>
+<p class="comment"><b>如何理解变长任务？</b>　训练中已有两阶段和三阶段示范。这里考察模型能否根据新指令增减开抽屉这一步，并完成新的物体与目标组合。DBS 使用同一批示范训练出的另一组 FactoVLA 权重。</p>
+</section>
+</main>
+<div class="topbar screen"><div class="wrap bottom"><span>每段是一次精选试验。ID 示例双方都成功，未示范指令选取 FactoVLA 成功、π₀.₅ 未完成的试次。</span><a href="../?lang=zh#method">查看方法与选片说明 ↗</a></div></div>
+</body></html>

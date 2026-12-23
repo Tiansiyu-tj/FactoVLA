@@ -1,6 +1,6 @@
 # FactoVLA
 
-[Project website](https://tiansiyu-tj.github.io/FactoVLA/) · [中文演示](https://tiansiyu-tj.github.io/FactoVLA/?lang=zh)
+[Project website](https://tiansiyu-tj.github.io/FactoVLA/) · [中文演示](https://tiansiyu-tj.github.io/FactoVLA/?lang=zh) · [训练示范与泛化测试导览](https://tiansiyu-tj.github.io/FactoVLA/guide/)
 
 FactoVLA is a vision–language–action policy for robot manipulation. These paired simulation videos explore how a robot follows new combinations of instructions and transfers actions to new objects.
 
