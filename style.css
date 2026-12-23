@@ -363,3 +363,20 @@ dialog::backdrop{background:#030508e6;backdrop-filter:blur(12px)}
   #libero .labels em{display:inline;font-size:.75rem}
   #libero .pair:before{height:33%}
 }
+
+#primbind .tabs button { padding-inline: clamp(12px, 1.5vw, 20px); white-space: nowrap }
+.tabs [data-task^="push-"]::before {
+  content:""; display:inline-block; width:.64em; height:.64em; margin-right:.5em;
+  border-radius:2px; vertical-align:.02em; background:#fa6360;
+  box-shadow:inset 0 0 0 1px #0002
+}
+.tabs [data-task="push-yellow"]::before {background:#ffd22c}
+@media(max-width:800px) {
+  #primbind .tabs {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-radius:22px;gap:2px;padding:4px;max-width:490px;margin:auto}
+  #primbind .tabs button {grid-column:span 6;padding:10px 2px;font-size:clamp(.76rem,3.55vw,.94rem);white-space:normal}
+  #primbind .tabs button:nth-child(1) {grid-column:span 4}
+  #primbind .tabs button:nth-child(2) {grid-column:span 2}
+  :lang(zh-CN) #primbind .tabs button:nth-child(2) {grid-column:span 3}
+  :lang(zh-CN) #primbind .tabs button:nth-child(3) {grid-column:span 5}
+  #primbind .tabs button:nth-child(-n+3) {text-wrap:balance}
+}

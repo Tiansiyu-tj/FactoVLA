@@ -23,6 +23,20 @@ const cases = {
     finding: ['FactoVLA pushes blue into yellow. π₀.₅ pushes the yellow cube and never touches blue.', 'FactoVLA 把蓝块推入黄区。π₀.₅ 推动了黄块，全程没有碰到蓝块。'],
     moment: 4.8, frames: 106, duration: 25.05
   },
+  'push-red': {
+    label: ['Push red', '推红块'],
+    prompt: ['Push the red cube into the yellow region.', '把红色方块推到黄色区域。'],
+    why: ['The demonstrations paired red with red and yellow with yellow. This instruction changes the destination for the red cube.', '训练时只推过红块到红区、黄块到黄区。这次保留红块，把目标改成黄区。'],
+    finding: ['FactoVLA pushes the red cube into yellow. π₀.₅ touches the same cube but leaves it short of the target.', '两边都接触了红块。FactoVLA 把它推入黄区，π₀.₅ 没有把它推到目标区。'],
+    moment: 5.0, frames: 101, duration: 25.05
+  },
+  'push-yellow': {
+    label: ['Push yellow', '推黄块'],
+    prompt: ['Push the yellow cube into the red region.', '把黄色方块推到红色区域。'],
+    why: ['In training, only the red cube was pushed into red. Here the robot must push the yellow cube to that same destination.', '示范里，只有红块被推到红区。这次要把黄块推到同一个目标区。'],
+    finding: ['FactoVLA pushes the yellow cube fully inside red. π₀.₅ moves it toward red but leaves part of the cube outside.', 'FactoVLA 把黄块完整推入红区。π₀.₅ 也推向了红区，但方块仍有一部分留在边界外。'],
+    moment: 6.45, frames: 130, duration: 25.05
+  },
   cp: {
     label: ['Cheese on plate', '奶酪放到盘上'], code: 'CP', stages: 2,
     prompt: ['Put the cream cheese on the plate.', '把奶油奶酪放到盘子上。'],
@@ -78,7 +92,7 @@ const mast = $('#mast')
 const hero = $('.hero-shot video')
 const film = $('#film')
 const reel = $('video', film)
-const names = ['composition','atomic','joint','short','g3','dbs']
+const names = ['composition','atomic','push-red','joint','short','g3','dbs']
 const groupNotes = {
   unseen: ['New instructions on held-out layouts', '封存测试 · 未示范指令'],
   id: ['Demonstrated instructions on new layouts', '封存测试 · 已示范指令']
@@ -204,8 +218,8 @@ const viewPlayers = all('.comparison').map(root => {
         button.hidden = groupOf(keys[i]) !== group
         $('b', button).textContent = tr(item.label)
         $('small', button).textContent = item.code + ' · ' + stages(item)
-        title(button, tr(item.prompt))
       } else button.textContent = tr(item.label)
+      title(button, tr(item.prompt))
       button.setAttribute('aria-pressed',current === keys[i])
     })
     outcome.className = 'outcome ' + (both ? 'ok' : 'miss')

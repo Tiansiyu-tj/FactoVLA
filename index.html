@@ -12,8 +12,8 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/frames/hero.jpg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?push">
+  <script defer src="app.js?push"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -82,9 +82,9 @@
       <div class="suite-header">
         <div class="eyebrow" data-zh="PrimBind · 仿真">PrimBind · Simulation</div>
         <h2 data-zh="换一种组合，换一个物体。">New combinations. New objects.</h2>
-        <p data-zh="PrimBind 的示范只覆盖 8 条指令。我们挑选了 3 条没有完整示范的指令，让两种策略从相同的初始场景出发。">PrimBind demonstrations cover eight instructions. These three use combinations or action–object pairs missing from those demonstrations. Both policies start from the same scene.</p>
+        <p data-zh="PrimBind 的示范只覆盖 8 条指令。我们挑选了 5 条没有完整示范的指令，让两种策略从相同的初始场景出发。">PrimBind demonstrations cover eight instructions. These five use combinations or action–object pairs missing from those demonstrations. Both policies start from the same scene.</p>
       </div>
-      <div class="comparison" data-cases="composition atomic joint"></div>
+      <div class="comparison" data-cases="composition atomic joint push-red push-yellow"></div>
     </section>
     <section id="libero" class="suite frame" aria-label="LIBERO-Goal+PRO">
       <div class="suite-header">
@@ -156,7 +156,7 @@
           <summary data-zh="演示如何筛选与回放？">How were these examples selected?</summary>
           <div class="notes">
             <p data-zh="每组视频使用相同指令和初始场景。ID 指令在两个模型的训练中都有完整示范，所选案例中双方都成功。非 ID 指令在两方训练中都没有完整示范，所选案例中 FactoVLA 成功，全参数微调的 π₀.₅ 未完成。每条视频展示一个具体试次。">Each pair starts from the same scene with the same instruction. Both models saw demonstrations of the ID instructions and succeeded in the selected examples. Neither had full demonstrations of the non-ID instructions. In these examples FactoVLA succeeds and fully fine-tuned π₀.₅ does not. Each video represents one trial.</p>
-            <p data-zh="在 PrimBind 上，FactoVLA 和 π₀.₅ 用相同的 400 条示范各训练了 2 万步。每类先筛出 4 条候选，再比较机械臂末端沿单位路径的加加速度，选最平顺的一条。原子＋组合属于原子泛化。">On PrimBind, FactoVLA and π₀.₅ trained for 20,000 updates on the same 400 demonstrations. We shortlisted four successes per category and chose the smoothest by end-effector jerk per unit distance. The combined case is a subset of atomic generalization.</p>
+            <p data-zh="在 PrimBind 上，FactoVLA 和 π₀.₅ 用相同的 400 条示范各训练了 2 万步。每段从 4 条候选中按机械臂末端单位路径的加加速度选取最平顺的一条。推红块和推黄块的两段对照中，双方都只接触了指定的方块。原子＋组合属于原子泛化。">On PrimBind, FactoVLA and π₀.₅ trained for 20,000 updates on the same 400 demonstrations. For each example, we chose the smoothest of four candidates by end-effector jerk per unit distance. In the red and yellow push examples, both policies touch only the specified cube. The combined case is a subset of atomic generalization.</p>
             <p data-zh="在 LIBERO-Goal+PRO 上，两种方法都用每条训练指令 25 条示范训练了 1.2 万步。这里选取 2 条 ID 和 5 条非 ID 指令。我们逐个仿真子步核对接触记录，确认 FactoVLA 的机械臂和它操作的物体都没有碰到无关的可移动物品。">On LIBERO-Goal+PRO, both policies trained for 12,000 updates with 25 demonstrations per training instruction. We selected two ID and five non-ID instructions. At every simulation substep, we checked that neither the FactoVLA arm nor the object it moved touched an unrelated movable item.</p>
             <p data-zh="开抽屉后把碗放上炉灶的案例使用了另一组在相同示范上训练的 FactoVLA 权重。训练示范涵盖两阶段抓放和三阶段开抽屉抓放。这里展示的是这两种长度下的新指令组合。">The task of opening the drawer and placing the bowl on the stove uses a separate FactoVLA checkpoint trained on the same demonstrations. Training includes both two-stage and three-stage tasks. These examples show how the policy follows new instructions at both lengths.</p>
             <p data-zh="每组对照按原始动作回放，共用 20 Hz 时间轴。先结束的一侧停留在末帧。首屏采用同一条抓取轨迹的特写和独立灯光。集锦以两倍速播放。">Each comparison replays the recorded actions on a shared 20 Hz timeline. The shorter clip holds its final frame. The opening shot uses a close-up camera and studio lighting on the same yellow-cube trajectory. Highlights play at twice real time.</p>
@@ -172,7 +172,7 @@
   <dialog id="film" aria-labelledby="film-title">
     <div class="film-wrap">
       <button class="round dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
-      <video controls playsinline muted preload="none" src="assets/video/highlights.mp4"></video>
+      <video controls playsinline muted preload="none" src="assets/video/highlights.mp4?push"></video>
       <div class="film-caption">
         <div class="eyebrow" data-zh="仿真集锦 · 2 倍速">Simulation highlights · 2×</div>
         <h2 id="film-title"></h2>

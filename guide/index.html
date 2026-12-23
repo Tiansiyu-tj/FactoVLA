@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FactoVLA · 训练示范与泛化测试</title>
-<meta name="description" content="对照 10 段机器人仿真视频，查看 PrimBind 与 LIBERO-Goal+PRO 的训练示范和泛化测试。">
+<meta name="description" content="对照 12 段机器人仿真视频，查看 PrimBind 与 LIBERO-Goal+PRO 的训练示范和泛化测试。">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <style>@font-face{font-family:Inter;src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--paper:#faf9f5;--ink:#191a1d;--muted:#50545b;--edge:#d8d8d5;--yellow:#ffda55;--green:#00675c}
@@ -97,12 +97,14 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
   .tags{font-size:12px}.row h3{font-size:15px;margin-block:3px}.row p{color:#444a52;font-size:13.3px}
   .play{font-size:12px;gap:6px}.play i{width:24px;height:24px}
   .comment{font-size:12.7px;line-height:1.65;margin-top:14px}
-  #pb .scope{font-size:14px;margin-block:13px 19px}
-  #pb .heading{margin-top:22px;font-size:18px}
-  #pb .note{font-size:13.4px;margin-block:6px 14px}
-  #pb .row{grid-template-columns:145px 1fr 77px;padding-block:19px}
-  #pb .row h3{font-size:16.5px}
-  #pb .comment{margin-top:20px}
+  #pb .scope{font-size:14px;margin-block:9px 12px}
+  #pb .heading{margin-top:14px;font-size:16px}
+  #pb .note{font-size:13.4px;margin-block:4px 8px}
+  #pb .row{grid-template-columns:100px 1fr 76px;padding-block:8px}
+  #pb .row h3{display:inline;font-size:14.2px}
+  #pb .row .tags{display:inline-block;margin-right:10px;font-size:11.4px}
+  #pb .row p{margin-top:3px;font-size:12.6px;line-height:1.5}
+  #pb .comment{margin-top:10px}
   #lb .row{grid-template-columns:80px 1fr 73px;gap:14px;padding-block:6px}
   #lb .row .tags{margin-right:10px;display:inline-block;font-size:11.4px}
   #lb .row h3{display:inline;font-size:14px}
@@ -116,7 +118,7 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
 <nav aria-label="导览"><a href="#pb">PrimBind</a><a href="#lb">LIBERO</a><a href="../?lang=zh">演示首页 ↗</a></nav>
 </header></div>
 <main class="wrap">
-<div class="intro screen"><div class="eyeline">仿真演示导览　/　10 段视频</div>
+<div class="intro screen"><div class="eyeline">仿真演示导览　/　12 段视频</div>
 <h1>训练时见过什么，<span>测试时改变了什么？</span></h1>
 <p>点击任一行，直接观看同一条指令、同一初始场景下的两次执行。左侧是 FactoVLA，右侧是全参数微调的 π₀.₅。两种方法在每个基准上使用相同的示范数据。</p></div>
 <section class="block" id="pb">
@@ -125,7 +127,7 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
 <p class="scope">机器人需要按指令选择方块、目标区和按钮。训练示范覆盖抓放、抓放后按键和推动。两种策略使用相同的示范，各训练 20,000 步。</p>
 
 <div class="heading">从熟悉的动作到新指令</div>
-<p class="note">下面三条完整指令都没有训练示范。先看机器人选择了哪个物体，再看它把物体送到了哪里。</p>
+<p class="note">下面五条完整指令都没有训练示范。先看机器人选择了哪个物体，再看它把物体送到了哪里。</p>
 <div class="list"><a class="row" data-task="composition" href="../?lang=zh#composition" aria-label="观看红块放到蓝区，再按红色按钮的对照视频">
         <span class="poster"><img width="340" height="236" src="../assets/frames/cue-composition.jpg" alt=""></span>
         <div class="copy"><span class="tags">组合泛化</span><h3>红块放到蓝区，再按红色按钮</h3><p>三阶段示范中，方块、放置区和按钮同色。这次只换放置区。两边都按了红色按钮，FactoVLA 把红块放到蓝区，π₀.₅ 放到红区。</p></div>
@@ -137,8 +139,16 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
 <a class="row" data-task="joint" href="../?lang=zh#joint" aria-label="观看把蓝块推入黄区的对照视频">
         <span class="poster"><img width="340" height="236" src="../assets/frames/cue-joint.jpg" alt=""></span>
         <div class="copy"><span class="tags">原子＋组合泛化</span><h3>把蓝块推入黄区</h3><p>示范只推过红块到红区、黄块到黄区。这次要推从未被推过的蓝块，还要跨颜色选目标。FactoVLA 推对了蓝块，π₀.₅ 推的是黄块。</p></div>
+        <span class="play"><i></i>看视频</span></a>
+<a class="row" data-task="push-red" href="../?lang=zh#push-red" aria-label="观看把红块推入黄区的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-push-red.jpg" alt=""></span>
+        <div class="copy"><span class="tags">组合泛化 · Push</span><h3>把红块推入黄区</h3><p>训练时红块只推到红区。两个模型都找到了红块，只有 FactoVLA 把它推入黄区。</p></div>
+        <span class="play"><i></i>看视频</span></a>
+<a class="row" data-task="push-yellow" href="../?lang=zh#push-yellow" aria-label="观看把黄块推入红区的对照视频">
+        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-push-yellow.jpg" alt=""></span>
+        <div class="copy"><span class="tags">组合泛化 · Push</span><h3>把黄块推入红区</h3><p>训练时黄块只推到黄区。FactoVLA 把黄块完整推入红区，π₀.₅ 未将黄块全部推入。</p></div>
         <span class="play"><i></i>看视频</span></a></div>
-<p class="comment"><b>怎么看原子泛化？</b>　这里的“原子”指动作与物体的配对，例如“抓黄块”。黄块本身在训练时出现过，新的是对它执行抓取。第三段同时改变了动作与物体的配对、物体与目标区的配对。</p>
+<p class="comment"><b>怎么看原子泛化？</b>　对照三段推动。红块和黄块只换目标区。蓝块在训练时从未被推过，模型还要把“推”迁移到新的物体上。</p>
 <p class="comment print">每段视频都来自一次配对试验。双方以相同指令和初态开始，随后各自闭环执行。ID 示例双方均成功，未示范的指令选取 FactoVLA 成功、π₀.₅ 未完成的试次。</p>
 </section>
 <section class="block" id="lb">
