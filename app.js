@@ -58,6 +58,13 @@ const cases = {
     finding: ['Both open the drawer. FactoVLA moves the bowl to the stove. π₀.₅ puts it in the drawer.', '两者都打开了抽屉。FactoVLA 把碗放到炉灶上，π₀.₅ 把碗放进了抽屉。'],
     moment: 9.0, frames: 179, duration: 17.55
   },
+  p5: {
+    label: ['Push cheese', '推奶酪到炉灶前'], code: 'P5', stages: 1,
+    prompt: ['Push the cream cheese to the front of the stove.', '把奶油奶酪推到炉灶前。'],
+    why: ['The robot learned to push a plate and to pick up cream cheese. This instruction asks it to push the cheese along the table.', '训练中只推过盘子，奶油奶酪则是抓起后放到碗上。这次要沿桌面推动奶酪。'],
+    finding: ['FactoVLA pushes the cheese into place. Its gripper also shifts the plate. π₀.₅ picks up the cheese and puts it in the bowl.', 'FactoVLA 把奶酪推到位，夹指也碰动了盘子。π₀.₅ 把奶酪夹起来放进了碗里。'],
+    moment: 6.85, duration: 17.55
+  },
   g5: {
     label: ['Push plate', '推盘子到炉灶前'], code: 'G5', stages: 1, group: 'id',
     prompt: ['Push the plate to the front of the stove.', '把盘子推到炉灶前。'],
