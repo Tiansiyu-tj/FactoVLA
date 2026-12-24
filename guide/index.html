@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FactoVLA · 训练示范与泛化测试</title>
-<meta name="description" content="对照 14 段机器人仿真视频，查看 PrimBind 与 LIBERO-Goal+PRO 的训练示范和泛化测试。">
+<meta name="description" content="对照 33 段机器人仿真视频，查看 FactoBench 与 LIBERO-Goal+PRO 的训练示范和泛化测试。">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <style>@font-face{font-family:Inter;src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--paper:#faf9f5;--ink:#191a1d;--muted:#50545b;--edge:#d8d8d5;--yellow:#ffda55;--green:#00675c}
@@ -115,50 +115,172 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
   #lb .row p{margin-top:2px;font-size:12.7px;line-height:1.5}
   .folio{position:absolute;bottom:26px;left:44px;right:44px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #cbd0cc;padding-top:10px;color:#62666d;font-size:11.5px;letter-spacing:0;font-weight:450}
 }
+#pb .training,#lb .training{display:block;background:#eeeee9;border-radius:10px;margin:14px 0;padding:16px 20px}
+.train-title{font-weight:650}
+.train-title span{font-size:.87em;color:#50565c;font-weight:450}
+.trainrow{display:grid;grid-template-columns:minmax(120px,17%) 1fr auto;gap:14px;padding:9px 0;border-bottom:1px solid #d8dad7}
+.trainrow:last-child{border:0}
+.trainset{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin-top:5px}
+.trainset b{display:inline-block;width:28px;color:var(--muted)}
+.tablebox{overflow:auto;margin:10px 0}
+table{width:100%;font-variant-numeric:tabular-nums;font-size:14px;border-collapse:collapse;text-align:right;white-space:nowrap}
+thead{color:#454a4e}
+th,td{padding:8px 9px;border-bottom:1px solid var(--edge)}
+th:first-child{text-align:left}
+td small{display:block;font-size:.79em;color:var(--muted)}
+tbody tr:first-child{background:#fff1b3}
+tbody tr:first-child td{font-weight:680}
+.jumpbar{display:flex;gap:15px;margin:12px 0;flex-wrap:wrap}
+.jumpbar a{color:var(--green);font-weight:650;font-size:14px;border-bottom:1px solid currentColor}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.picks .row{grid-template-columns:93px minmax(0,1fr) 28px;gap:14px;padding:10px 0}
+.picks .row h3{margin:2px 0;font-size:16px}.picks .tags{font-size:12px}
+.picks .row .play{grid-column:3;grid-row:1}
+.picks .row .poster{grid-column:1;grid-row:1}
+.picks .row .copy{grid-column:2;grid-row:1}
+@media screen and (max-width:730px){
+ .trainrow,.trainset{grid-template-columns:1fr;font-size:14px;gap:5px}
+ .trainrow strong{grid-column:1;grid-row:1}.trainrow span:last-child{grid-column:1;grid-row:1;text-align:right}
+ .train-title{display:block}.train-title span{display:block;font-size:13px;margin-top:5px}
+ .picks{grid-template-columns:1fr}.picks .row{grid-template-columns:74px 1fr 23px;align-items:center;gap:11px}
+ .picks .row h3{font-size:14px}.picks .tags{font-size:11px}
+ .tablebox table{font-size:13px}
+ #pb .training,#lb .training{padding:14px}
+}
+@media print{
+ #pb .training,#lb .training{padding:9px 15px;margin-block:10px}
+ #lb .training{padding-block:7px}
+ .trainrow{gap:10px;padding-block:5px}
+ .trainset{gap:0 14px}
+ .jumpbar{gap:18px;margin:7px 0}
+ .jumpbar a{font-size:12px}
+ #pb .heading,.heading{font-size:15.5px;margin-top:13px}
+ table{font-size:12px;line-height:1.28}
+ .tablebox{margin:8px 0}
+ th,td{padding:5px 8px}
+ .comment{line-height:1.48;font-size:12.4px;margin-top:8px}
+ .picks{gap:0 21px}
+ .picks .row{grid-template-columns:69px 1fr 24px;gap:11px;padding:6px 0}
+ .picks .row h3{font-size:13.3px;margin:2px 0 0}.picks .tags{font-size:11.2px}
+ .picks .row .play i{width:19px;height:19px}
+ #pb-clips .heading{margin:15px 0 3px}
+ #lb .scope{margin-block:6px}
+ #lb .row{padding-block:4px;grid-template-columns:64px 1fr 67px}
+ #lb .heading{margin-top:8px}
+ #lb-results table{font-size:12px}#lb-results th,#lb-results td{padding:5.2px 8px}
+}
 </style>
 </head><body>
 <div class="topbar screen"><header>
 <a class="brand" href="../?lang=zh"><img src="../assets/mark.svg" alt="">FactoVLA</a>
-<nav aria-label="导览"><a href="#pb">PrimBind</a><a href="#lb">LIBERO</a><a href="../?lang=zh">演示首页 ↗</a></nav>
+<nav aria-label="导览"><a href="#pb-clips">FactoBench</a><a href="#lb">LIBERO</a><a href="../?lang=zh">演示首页 ↗</a></nav>
 </header></div>
 <main class="wrap">
-<div class="intro screen"><div class="eyeline">仿真演示导览　/　14 段视频</div>
+<div class="intro screen"><div class="eyeline">仿真演示导览　/　33 段视频</div>
 <h1>训练时见过什么，<span>测试时改变了什么？</span></h1>
 <p>点击任一行，直接观看同一条指令、同一初始场景下的两次执行。左侧是 FactoVLA，右侧是全参数微调的 π₀.₅。两种方法在每个基准上使用相同的示范数据。</p></div>
 <section class="block" id="pb">
 
-<div class="section-title"><h2><span>01</span>PrimBind</h2><div class="section-count">8 条训练指令　·　400 条示范</div></div>
-<p class="scope">机器人需要按指令选择方块、目标区和按钮。训练示范覆盖抓放、抓放后按键和推动。两种策略使用相同的示范，各训练 20,000 步。</p>
+<div class="section-title"><h2><span>01</span>FactoBench</h2><div class="section-count">8 条训练指令　·　400 条示范</div></div>
+<p class="scope">机器人要选对方块、目标区和按钮。训练时只示范一小部分搭配，测试时把颜色和动作重新组合。</p>
+<div class="jumpbar"><a href="../?lang=zh#factobench-train">训练回放 ↗</a><a href="../?lang=zh#factobench-demos">24 段对照 ↗</a><a href="../?lang=zh#factobench-results">逐题成绩 ↗</a></div>
 
-<div class="heading">从熟悉的动作到新指令</div>
-<p class="note">下面五条完整指令都没有训练示范。先看机器人选择了哪个物体，再看它把物体送到了哪里。</p>
-<div class="list"><a class="row" data-task="composition" href="../?lang=zh#composition" aria-label="观看红块放到蓝区，再按红色按钮的对照视频">
-        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-composition.jpg" alt=""></span>
-        <div class="copy"><span class="tags">组合泛化</span><h3>红块放到蓝区，再按红色按钮</h3><p>三阶段示范中，方块、放置区和按钮同色。这次只换放置区。两边都按了红色按钮，FactoVLA 把红块放到蓝区，π₀.₅ 放到红区。</p></div>
-        <span class="play"><i></i>看视频</span></a>
-<a class="row" data-task="atomic" href="../?lang=zh#atomic" aria-label="观看抓起黄块，放到绿区的对照视频">
-        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-atomic.jpg" alt=""></span>
-        <div class="copy"><span class="tags">原子泛化</span><h3>抓起黄块，放到绿区</h3><p>黄块在示范中只被推过，抓取示范用的是其他颜色。这次两边都抓起了黄块，FactoVLA 放到绿区，π₀.₅ 放到黄区。</p></div>
-        <span class="play"><i></i>看视频</span></a>
-<a class="row" data-task="joint" href="../?lang=zh#joint" aria-label="观看把蓝块推入黄区的对照视频">
-        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-joint.jpg" alt=""></span>
-        <div class="copy"><span class="tags">原子＋组合泛化</span><h3>把蓝块推入黄区</h3><p>示范只推过红块到红区、黄块到黄区。这次要推从未被推过的蓝块，还要跨颜色选目标。FactoVLA 推对了蓝块，π₀.₅ 推的是黄块。</p></div>
-        <span class="play"><i></i>看视频</span></a>
-<a class="row" data-task="push-red" href="../?lang=zh#push-red" aria-label="观看把红块推入黄区的对照视频">
-        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-push-red.jpg" alt=""></span>
-        <div class="copy"><span class="tags">组合泛化 · Push</span><h3>把红块推入黄区</h3><p>训练时红块只推到红区。两个模型都找到了红块，只有 FactoVLA 把它推入黄区。</p></div>
-        <span class="play"><i></i>看视频</span></a>
-<a class="row" data-task="push-yellow" href="../?lang=zh#push-yellow" aria-label="观看把黄块推入红区的对照视频">
-        <span class="poster"><img width="340" height="236" src="../assets/frames/cue-push-yellow.jpg" alt=""></span>
-        <div class="copy"><span class="tags">组合泛化 · Push</span><h3>把黄块推入红区</h3><p>训练时黄块只推到黄区。FactoVLA 把黄块完整推入红区，π₀.₅ 未将黄块全部推入。</p></div>
-        <span class="play"><i></i>看视频</span></a></div>
-<p class="comment"><b>怎么看原子泛化？</b>　红块和黄块只换目标区。蓝块在训练时从未被推过，机器人还要把推动动作迁移到蓝块上。</p>
-<p class="comment print">每段视频都来自一次配对试验。双方以相同指令和初态开始，随后各自闭环执行。ID 示例双方均成功，未示范的指令选取 FactoVLA 成功、π₀.₅ 未完成的试次。</p>
+<div class="heading">测试怎样留出？</div>
+<p class="comment">16 条组合泛化指令重组熟悉的操作。4 条原子抓取指令要求抓起训练时只推过的黄块。另 4 条原子＋组合指令要求把从未推过的蓝块或绿块推到红区或黄区。</p>
+<div class="heading">主评测　·　32 条指令 × 25 个新布局 × 3 次执行</div>
+<p class="note">总体含 8 条已示范指令与 24 条留出指令。每格为成功率与成功数 / 总数。</p>
+<div class="tablebox"><table><thead><tr><th>模型</th><th>总体</th><th>已示范</th><th>全部留出</th><th>组合</th><th>原子抓取</th><th>原子＋组合</th></tr></thead><tbody><tr><th>FactoVLA</th><td>78.9%<small>1893 / 2400</small></td><td>88.8%<small>533 / 600</small></td><td>75.6%<small>1360 / 1800</small></td><td>80.1%<small>961 / 1200</small></td><td>60.3%<small>181 / 300</small></td><td>72.7%<small>218 / 300</small></td></tr><tr><th>π₀.₅ Full FT</th><td>51.2%<small>1229 / 2400</small></td><td>89.7%<small>538 / 600</small></td><td>38.4%<small>691 / 1800</small></td><td>37.7%<small>452 / 1200</small></td><td>28.7%<small>86 / 300</small></td><td>51.0%<small>153 / 300</small></td></tr><tr><th>π₀.₅ · Shared norm</th><td>50.7%<small>1216 / 2400</small></td><td>92.2%<small>553 / 600</small></td><td>36.8%<small>663 / 1800</small></td><td>40.0%<small>480 / 1200</small></td><td>29.0%<small>87 / 300</small></td><td>32.0%<small>96 / 300</small></td></tr><tr><th>CAG-VA</th><td>49.3%<small>1183 / 2400</small></td><td>88.3%<small>530 / 600</small></td><td>36.3%<small>653 / 1800</small></td><td>38.1%<small>457 / 1200</small></td><td>31.3%<small>94 / 300</small></td><td>34.0%<small>102 / 300</small></td></tr><tr><th>CofactVLA</th><td>36.7%<small>880 / 2400</small></td><td>78.2%<small>469 / 600</small></td><td>22.8%<small>411 / 1800</small></td><td>25.5%<small>306 / 1200</small></td><td>4.3%<small>13 / 300</small></td><td>30.7%<small>92 / 300</small></td></tr><tr><th>π₀.₅ LoRA</th><td>34.9%<small>837 / 2400</small></td><td>74.0%<small>444 / 600</small></td><td>21.8%<small>393 / 1800</small></td><td>19.3%<small>231 / 1200</small></td><td>14.3%<small>43 / 300</small></td><td>39.7%<small>119 / 300</small></td></tr><tr><th>CRAFT</th><td>34.6%<small>831 / 2400</small></td><td>76.5%<small>459 / 600</small></td><td>20.7%<small>372 / 1800</small></td><td>24.7%<small>296 / 1200</small></td><td>12.7%<small>38 / 300</small></td><td>12.7%<small>38 / 300</small></td></tr><tr><th>π₀.₅ · Frozen VLM</th><td>25.7%<small>616 / 2400</small></td><td>55.5%<small>333 / 600</small></td><td>15.7%<small>283 / 1800</small></td><td>11.2%<small>134 / 1200</small></td><td>2.7%<small>8 / 300</small></td><td>47.0%<small>141 / 300</small></td></tr><tr><th>OpenVLA-OFT</th><td>23.9%<small>573 / 2400</small></td><td>75.0%<small>450 / 600</small></td><td>6.8%<small>123 / 1800</small></td><td>6.8%<small>81 / 1200</small></td><td>0.0%<small>0 / 300</small></td><td>14.0%<small>42 / 300</small></td></tr></tbody></table></div>
+<p class="comment">主评测的推动只使用训练中见过的红区与黄区。网页也列出额外推向蓝区和绿区的 8 题，完整网格共 3,000 局。视频中的 π₀.₅ 使用共用归一化的 Shared norm 设置。</p>
+<p class="comment">对照采用相同初态与指令。未示范任务选取 FactoVLA 成功、π₀.₅ 未完成的例子。各项成绩按全部评测试次计算。</p>
+</section>
+<section class="block" id="pb-clips">
+
+<div class="section-title"><h2><span>02</span>FactoBench 留出指令</h2><div class="section-count">24 组闭环对照</div></div>
+<p class="scope">点开一行即可观看该组合。箭头依次表示要操作的方块、放置或推动的目标区，以及需要按下的按钮。</p>
+<div class="heading">抓取与放置　·　12 题</div>
+<div class="picks"><a class="row" data-task="pp-blue-green" href="../?lang=zh#pp-blue-green">
+             <span class="poster"><img src="../assets/frames/cue-pp-blue-green.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓蓝块 → 绿区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-blue-red" href="../?lang=zh#pp-blue-red">
+             <span class="poster"><img src="../assets/frames/cue-pp-blue-red.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓蓝块 → 红区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-blue-yellow" href="../?lang=zh#pp-blue-yellow">
+             <span class="poster"><img src="../assets/frames/cue-pp-blue-yellow.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓蓝块 → 黄区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-green-blue" href="../?lang=zh#pp-green-blue">
+             <span class="poster"><img src="../assets/frames/cue-pp-green-blue.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓绿块 → 蓝区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-green-red" href="../?lang=zh#pp-green-red">
+             <span class="poster"><img src="../assets/frames/cue-pp-green-red.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓绿块 → 红区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-red-blue" href="../?lang=zh#pp-red-blue">
+             <span class="poster"><img src="../assets/frames/cue-pp-red-blue.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓红块 → 蓝区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-red-green" href="../?lang=zh#pp-red-green">
+             <span class="poster"><img src="../assets/frames/cue-pp-red-green.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓红块 → 绿区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-red-yellow" href="../?lang=zh#pp-red-yellow">
+             <span class="poster"><img src="../assets/frames/cue-pp-red-yellow.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓红块 → 黄区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-yellow-blue" href="../?lang=zh#pp-yellow-blue">
+             <span class="poster"><img src="../assets/frames/cue-pp-yellow-blue.jpg" alt=""></span>
+             <div class="copy"><span class="tags">原子泛化</span><h3>抓黄块 → 蓝区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="atomic" href="../?lang=zh#atomic">
+             <span class="poster"><img src="../assets/frames/cue-atomic.jpg" alt=""></span>
+             <div class="copy"><span class="tags">原子泛化</span><h3>抓黄块 → 绿区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-yellow-red" href="../?lang=zh#pp-yellow-red">
+             <span class="poster"><img src="../assets/frames/cue-pp-yellow-red.jpg" alt=""></span>
+             <div class="copy"><span class="tags">原子泛化</span><h3>抓黄块 → 红区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="pp-yellow-yellow" href="../?lang=zh#pp-yellow-yellow">
+             <span class="poster"><img src="../assets/frames/cue-pp-yellow-yellow.jpg" alt=""></span>
+             <div class="copy"><span class="tags">原子泛化</span><h3>抓黄块 → 黄区</h3></div>
+             <span class="play"><i></i></span></a></div>
+<div class="heading">抓取、放置与按键　·　6 题</div>
+<div class="picks"><a class="row" data-task="ppp-blue-blue-red" href="../?lang=zh#ppp-blue-blue-red">
+             <span class="poster"><img src="../assets/frames/cue-ppp-blue-blue-red.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓蓝块 → 蓝区 → 按红钮</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="ppp-blue-red-blue" href="../?lang=zh#ppp-blue-red-blue">
+             <span class="poster"><img src="../assets/frames/cue-ppp-blue-red-blue.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓蓝块 → 红区 → 按蓝钮</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="ppp-blue-red-red" href="../?lang=zh#ppp-blue-red-red">
+             <span class="poster"><img src="../assets/frames/cue-ppp-blue-red-red.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓蓝块 → 红区 → 按红钮</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="ppp-red-blue-blue" href="../?lang=zh#ppp-red-blue-blue">
+             <span class="poster"><img src="../assets/frames/cue-ppp-red-blue-blue.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓红块 → 蓝区 → 按蓝钮</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="composition" href="../?lang=zh#composition">
+             <span class="poster"><img src="../assets/frames/cue-composition.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓红块 → 蓝区 → 按红钮</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="ppp-red-red-blue" href="../?lang=zh#ppp-red-red-blue">
+             <span class="poster"><img src="../assets/frames/cue-ppp-red-red-blue.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>抓红块 → 红区 → 按蓝钮</h3></div>
+             <span class="play"><i></i></span></a></div>
+<div class="heading">推动　·　6 题</div>
+<div class="picks"><a class="row" data-task="push-blue-red" href="../?lang=zh#push-blue-red">
+             <span class="poster"><img src="../assets/frames/cue-push-blue-red.jpg" alt=""></span>
+             <div class="copy"><span class="tags">原子＋组合泛化</span><h3>推蓝块 → 红区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="joint" href="../?lang=zh#joint">
+             <span class="poster"><img src="../assets/frames/cue-joint.jpg" alt=""></span>
+             <div class="copy"><span class="tags">原子＋组合泛化</span><h3>推蓝块 → 黄区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="push-green-red" href="../?lang=zh#push-green-red">
+             <span class="poster"><img src="../assets/frames/cue-push-green-red.jpg" alt=""></span>
+             <div class="copy"><span class="tags">原子＋组合泛化</span><h3>推绿块 → 红区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="push-green-yellow" href="../?lang=zh#push-green-yellow">
+             <span class="poster"><img src="../assets/frames/cue-push-green-yellow.jpg" alt=""></span>
+             <div class="copy"><span class="tags">原子＋组合泛化</span><h3>推绿块 → 黄区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="push-red" href="../?lang=zh#push-red">
+             <span class="poster"><img src="../assets/frames/cue-push-red.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>推红块 → 黄区</h3></div>
+             <span class="play"><i></i></span></a><a class="row" data-task="push-yellow" href="../?lang=zh#push-yellow">
+             <span class="poster"><img src="../assets/frames/cue-push-yellow.jpg" alt=""></span>
+             <div class="copy"><span class="tags">组合泛化</span><h3>推黄块 → 红区</h3></div>
+             <span class="play"><i></i></span></a></div>
 </section>
 <section class="block" id="lb">
 
-<div class="section-title"><h2><span>02</span>LIBERO-Goal+PRO</h2><div class="section-count">8 条训练指令　·　200 条示范</div></div>
-<p class="scope">每条指令 25 条示范，双方各训练 12,000 步。ID 指令有完整示范，Non-ID 指令没有完整示范。</p>
+<div class="section-title"><h2><span>03</span>稀疏 LIBERO-Goal+PRO</h2><div class="section-count">8 条训练指令　·　200 条示范</div></div>
+<p class="scope">ID 指令有完整示范，Non-ID 没有。双方各训练 12,000 步，使用 38 个留出布局。G5 来自独立测试。</p>
+<div class="jumpbar screen"><a href="../?lang=zh#libero-train">训练回放 ↗</a><a href="../?lang=zh#libero-results">全部成绩 ↗</a></div>
 
 <div class="heading">单阶段　·　推动</div>
 <div class="list"><a class="row seen" data-task="g5" href="../?lang=zh#g5" aria-label="观看把盘子推到炉灶前的对照视频">
@@ -202,6 +324,21 @@ h2 span{display:inline-block;color:#27282c;background:var(--yellow);font-size:15
         <div class="copy"><span class="tags">DBS · Non-ID</span><h3>开顶层抽屉，把碗放到炉灶上</h3><p>与 G3 初态相同。开屉后，FactoVLA 把碗放上炉灶，π₀.₅ 把碗放进抽屉。</p></div>
         <span class="play"><i></i>看视频</span></a></div>
 <p class="comment"><b>如何理解变长任务？</b>　训练中已有两种长度的抓放示范。这里考察模型能否按新指令增加开屉步骤或改变目的地。G5 和 DBS 使用同一批示范训练出的另一组 FactoVLA 权重。</p>
+</section>
+<section class="block" id="lb-results">
+
+<div class="section-title"><h2><span>04</span>LIBERO 25-shot 成绩</h2><div class="section-count">每格为成功率与成功数 / 总数</div></div>
+<p class="scope">每条训练指令示范 25 次。前两表使用相同的 38 个留出布局。第三表在独立的官方 PRO 场景运行，结果分别统计。</p>
+<div class="heading">完整 8 题　·　严格成功率</div>
+<p class="note">2 条已示范指令和 6 条新指令，包含推奶酪。开屉组合指 P3 与 DBS。每个方法全程使用同一组权重。</p>
+<div class="tablebox"><table><thead><tr><th>模型</th><th>总体</th><th>已示范</th><th>全部留出</th><th>三个目的地</th><th>开屉组合</th><th>推奶酪</th></tr></thead><tbody><tr><th>FactoVLA</th><td>62.5%<small>190 / 304</small></td><td>96.1%<small>73 / 76</small></td><td>51.3%<small>117 / 228</small></td><td>86.8%<small>99 / 114</small></td><td>18.4%<small>14 / 76</small></td><td>10.5%<small>4 / 38</small></td></tr><tr><th>π₀.₅ Full FT</th><td>29.9%<small>91 / 304</small></td><td>90.8%<small>69 / 76</small></td><td>9.6%<small>22 / 228</small></td><td>15.8%<small>18 / 114</small></td><td>5.3%<small>4 / 76</small></td><td>0.0%<small>0 / 38</small></td></tr><tr><th>CAG-VA</th><td>28.3%<small>86 / 304</small></td><td>76.3%<small>58 / 76</small></td><td>12.3%<small>28 / 228</small></td><td>11.4%<small>13 / 114</small></td><td>18.4%<small>14 / 76</small></td><td>2.6%<small>1 / 38</small></td></tr><tr><th>CRAFT</th><td>27.6%<small>84 / 304</small></td><td>69.7%<small>53 / 76</small></td><td>13.6%<small>31 / 228</small></td><td>19.3%<small>22 / 114</small></td><td>11.8%<small>9 / 76</small></td><td>0.0%<small>0 / 38</small></td></tr><tr><th>CofactVLA</th><td>21.7%<small>66 / 304</small></td><td>81.6%<small>62 / 76</small></td><td>1.8%<small>4 / 228</small></td><td>3.5%<small>4 / 114</small></td><td>0.0%<small>0 / 76</small></td><td>0.0%<small>0 / 38</small></td></tr></tbody></table></div>
+<div class="heading">论文 7 题　·　严格成功率</div>
+<p class="note">包含 2 条已示范指令和 5 条新组合，不含推奶酪。FactoVLA 采用与八题测试不同的权重。</p>
+<div class="tablebox"><table><thead><tr><th>模型</th><th>总体</th><th>已示范</th><th>全部留出</th><th>三个目的地</th><th>开屉组合</th></tr></thead><tbody><tr><th>FactoVLA</th><td>62.4%<small>166 / 266</small></td><td>89.5%<small>68 / 76</small></td><td>51.6%<small>98 / 190</small></td><td>65.8%<small>75 / 114</small></td><td>30.3%<small>23 / 76</small></td></tr><tr><th>π₀.₅ Full FT</th><td>34.2%<small>91 / 266</small></td><td>90.8%<small>69 / 76</small></td><td>11.6%<small>22 / 190</small></td><td>15.8%<small>18 / 114</small></td><td>5.3%<small>4 / 76</small></td></tr><tr><th>CAG-VA</th><td>32.0%<small>85 / 266</small></td><td>76.3%<small>58 / 76</small></td><td>14.2%<small>27 / 190</small></td><td>11.4%<small>13 / 114</small></td><td>18.4%<small>14 / 76</small></td></tr><tr><th>CRAFT</th><td>31.6%<small>84 / 266</small></td><td>69.7%<small>53 / 76</small></td><td>16.3%<small>31 / 190</small></td><td>19.3%<small>22 / 114</small></td><td>11.8%<small>9 / 76</small></td></tr><tr><th>CofactVLA</th><td>24.8%<small>66 / 266</small></td><td>81.6%<small>62 / 76</small></td><td>2.1%<small>4 / 190</small></td><td>3.5%<small>4 / 114</small></td><td>0.0%<small>0 / 76</small></td></tr></tbody></table></div>
+<div class="heading">官方 LIBERO-Pro　·　目标连续满足 5 步</div>
+<p class="note">布局、物体、语言各 8 题，新任务 7 题，每题测试 10 个初态。权重与七题对照一致。</p>
+<div class="tablebox"><table><thead><tr><th>模型</th><th>总体</th><th>布局互换</th><th>物体</th><th>语言</th><th>新任务</th></tr></thead><tbody><tr><th>π₀.₅ Full FT</th><td>44.5%<small>138 / 310</small></td><td>7.5%<small>6 / 80</small></td><td>75.0%<small>60 / 80</small></td><td>85.0%<small>68 / 80</small></td><td>5.7%<small>4 / 70</small></td></tr><tr><th>FactoVLA</th><td>41.3%<small>128 / 310</small></td><td>3.8%<small>3 / 80</small></td><td>67.5%<small>54 / 80</small></td><td>73.8%<small>59 / 80</small></td><td>17.1%<small>12 / 70</small></td></tr><tr><th>CRAFT</th><td>37.1%<small>115 / 310</small></td><td>0.0%<small>0 / 80</small></td><td>70.0%<small>56 / 80</small></td><td>73.8%<small>59 / 80</small></td><td>0.0%<small>0 / 70</small></td></tr></tbody></table></div>
+<div class="jumpbar"><a href="../?lang=zh#libero-results">逐题数字、原生目标与 CSV 下载 ↗</a></div>
 </section>
 </main>
 <div class="topbar screen"><div class="wrap bottom"><span>每段是一次精选试验。ID 示例双方都成功，未示范指令选取 FactoVLA 成功、π₀.₅ 未完成的试次。</span><a href="../?lang=zh#method">查看方法与选片说明 ↗</a></div></div>

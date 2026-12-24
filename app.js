@@ -54,7 +54,7 @@ const cases = {
   dbs: {
     label: ['Bowl on stove', '开抽屉，碗放炉灶'], code: 'DBS', stages: 3,
     prompt: ['Open the top drawer and put the bowl on the stove.', '打开最上层抽屉，把碗放到炉灶上。'],
-    why: ['In the demonstrated sequence the bowl went into the drawer. This instruction sends it to the stove.', '示范中，开抽屉后要把碗放进去。这次开抽屉后，碗要放到炉灶上。'],
+    why: ['In the demonstrated sequence the bowl went into the drawer. Here it goes to the stove. This clip uses the seven-task comparison checkpoint.', '示范中，开抽屉后要把碗放进去。这次要把碗放上炉灶。本片使用七题对照中的权重。'],
     finding: ['Both open the drawer. FactoVLA moves the bowl to the stove. π₀.₅ puts it in the drawer.', '两者都打开了抽屉。FactoVLA 把碗放到炉灶上，π₀.₅ 把碗放进了抽屉。'],
     moment: 9.0, frames: 179, duration: 17.55
   },
@@ -108,6 +108,9 @@ const film = $('#film')
 const reel = $('video', film)
 const names = ['composition','atomic','push-red','joint','short','g3','dbs']
 const groupNotes = {
+  pp: ['Cube → destination', '方块 → 放置区'],
+  ppp: ['Cube → destination → button', '方块 → 放置区 → 按钮'],
+  push: ['Cube → destination', '方块 → 推动目标区'],
   unseen: ['New instructions on held-out layouts', '封存测试 · 未示范指令'],
   id: ['Demonstrated instructions in new scenes', '新场景 · 已示范指令']
 }
@@ -139,7 +142,7 @@ document.addEventListener('click', e => {
 function updateNav() {
   mast.classList.toggle('filled', scrollY > 32)
   let inView
-  for (const link of all('nav a')) {
+  for (const link of all('nav a[href^="#"]')) {
     link.removeAttribute('aria-current')
     if ($(link.hash).getBoundingClientRect().top <= innerHeight * .4) inView = link
   }
@@ -182,6 +185,9 @@ function watchVisibility(video, toggle) {
   return {sync, start, pause, showState, reset: () => { manualPause = false }}
 }
 
+prepareCases()
+const lessons = all('.training').map(setupLesson)
+const boards = all('.results').map(setupBoard)
 const motion = watchVisibility(hero, $('#motion'))
 const viewPlayers = all('.comparison').map(root => {
   root.append($('#player').content.cloneNode(true))
@@ -208,11 +214,20 @@ const viewPlayers = all('.comparison').map(root => {
   for (const button of filters) {
     button.onclick = () => choose(keys.find(id => groupOf(id) === button.dataset.group))
   }
+  const fb = root.closest('#factobench')
+  for (const arrow of all('.pager button',root)) {
+    arrow.onclick = () => {
+      const i = keys.indexOf(current)
+      choose(keys[(i + Number(arrow.dataset.dir) + keys.length) % keys.length])
+    }
+  }
   const keyButtons = keys.map(id => {
     const button = document.createElement('button')
     button.onclick = () => choose(id)
     button.dataset.task = id
-    if (library) {
+    if (fb) {
+      find('.choices').append(button)
+    } else if (library) {
       button.innerHTML = '<img alt="" loading="lazy" src="assets/frames/pick-' + id + '.jpg"><span><b></b><small></small></span>'
       find('.choices').append(button)
     } else find('.tabs').append(button)
@@ -228,7 +243,10 @@ const viewPlayers = all('.comparison').map(root => {
     }
     keyButtons.forEach((button,i) => {
       const item = cases[keys[i]]
-      if (library) {
+      if (fb) {
+        button.hidden = groupOf(keys[i]) !== group
+        button.innerHTML = formatCombo(item.task)
+      } else if (library) {
         button.hidden = groupOf(keys[i]) !== group
         $('b', button).textContent = tr(item.label)
         $('small', button).textContent = item.code + ' · ' + stages(item)
@@ -236,6 +254,10 @@ const viewPlayers = all('.comparison').map(root => {
       title(button, tr(item.prompt))
       button.setAttribute('aria-pressed',current === keys[i])
     })
+    find('.pager span').textContent=String(keys.indexOf(current)+1).padStart(2,'0')+' / '+String(keys.length).padStart(2,'0')
+    title(find('[data-dir="-1"]'),tr(['Previous task','上一条指令']))
+    title(find('[data-dir="1"]'),tr(['Next task','下一条指令']))
+    find('.case-category').textContent=fb ? tr(skillNames[scores.fb[entry.task].group]) : entry.code+'   /   '+(both ? 'ID' : current==='p5' ? tr(['Atomic transfer','原子泛化']) : tr(['Compositional transfer','组合泛化']))
     outcome.className = 'outcome ' + (both ? 'ok' : 'miss')
     icon(outcome, both ? 'check' : 'close')
     $('span',outcome).textContent = tr(both ? ['Success','成功'] : ['Failure','失败'])
@@ -323,12 +345,13 @@ const viewPlayers = all('.comparison').map(root => {
 
 function showCase(id) {
   const panel = viewPlayers.find(p => p.keys.includes(id))
+  if (id === 'primbind') { $('#factobench').scrollIntoView(); return }
   if (!panel) return
   panel.select(id, true)
   panel.root.scrollIntoView({block:'start'})
 }
 addEventListener('hashchange', () => showCase(location.hash.slice(1)))
-for (const link of all('.directory a, #film-compare')) {
+for (const link of all('.directory a, .scene-title, .tracks a, #film-compare')) {
   link.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
     e.preventDefault()
@@ -389,11 +412,13 @@ function localize() {
   $('#lang span').textContent = zh ? 'EN' : '中文'
   $('#nav').setAttribute('aria-label', tr(['Main','导航']))
   $('.directory').setAttribute('aria-label', tr(['Simulation demos','仿真演示']))
-  $('.method img').alt = tr(['The gripper lifting the yellow cube in PrimBind','机械爪在 PrimBind 中提起黄块'])
-  hero.setAttribute('aria-label',tr(['FactoVLA lifting a yellow cube onto the green target in simulation','FactoVLA 在仿真中抓起黄块放到绿区']))
+  $('.method img').alt = tr(['The gripper lifting the yellow cube in FactoBench','机械爪在 FactoBench 中提起黄块'])
+  hero.setAttribute('aria-label',tr(['FactoVLA opening a drawer and placing a bowl inside in LIBERO','FactoVLA 在 LIBERO 厨房中打开顶层抽屉并放入碗']))
   title($('.dismiss'),tr(['Close','关闭']))
   for (const ch of chapters) title(ch.b,tr(cases[ch.id].label))
   motion.showState()
+  lessons.forEach(draw=>draw())
+  boards.forEach(draw=>draw())
   viewPlayers.forEach(p => p.draw())
   menu(false)
   active = null
@@ -409,4 +434,8 @@ $('#lang').onclick = () => {
   localize()
 }
 localize()
-if (location.hash) showCase(location.hash.slice(1))
+if (location.hash) {
+  const id=location.hash.slice(1)
+  if (document.getElementById(id)) document.getElementById(id).scrollIntoView({behavior:'instant'})
+  else showCase(id)
+}
