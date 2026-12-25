@@ -7,35 +7,35 @@ const cases = {
     prompt: ['Pick the red cube and place it in the blue region, then press the red button.', '抓起红色方块放到蓝色区域，再按下红色按钮。'],
     why: ['In three-stage demonstrations, all three colors matched. Here the destination changes.', '三阶段示范中，方块、放置区和按钮始终同色。这次只改变放置区的颜色。'],
     finding: ['Both press the red button. FactoVLA places the cube in blue. π₀.₅ leaves it in red.', '两者都按下了红色按钮。FactoVLA 把方块放进蓝区，π₀.₅ 则放进红区。'],
-    moment: 9.5, frames: 270, duration: 25.05
+    moment: 10.1
   },
   atomic: {
     label: ['Atomic', '原子泛化'],
     prompt: ['Pick the yellow cube and place it in the green region.', '抓起黄色方块，放到绿色区域。'],
     why: ['The robot saw yellow cubes pushed and other cubes picked up. It never saw a yellow cube picked up.', '训练示范中，机器人推过黄块，也抓过其他颜色的方块，唯独没有抓过黄块。'],
     finding: ['Both lift the yellow cube. FactoVLA moves it to green. π₀.₅ puts it in yellow.', '两者都抓起了黄块。FactoVLA 把它放到绿区，π₀.₅ 把它放到黄区。'],
-    moment: 7.4, frames: 189, duration: 15.05
+    moment: 9.95
   },
   joint: {
     label: ['Atomic + compositional', '原子＋组合泛化'],
     prompt: ['Push the blue cube into the yellow region.', '把蓝色方块推到黄色区域。'],
     why: ['Push demonstrations paired red with red and yellow with yellow. This task changes both the cube and its pairing with the target.', '示范里只推过红块到红区、黄块到黄区。这次既要把推的动作迁移到蓝块，又要把蓝块与黄区配对。'],
     finding: ['FactoVLA pushes blue into yellow. π₀.₅ pushes the yellow cube and never touches blue.', 'FactoVLA 把蓝块推入黄区。π₀.₅ 推动了黄块，全程没有碰到蓝块。'],
-    moment: 4.8, frames: 106, duration: 25.05
+    moment: 4.8
   },
   'push-red': {
     label: ['Push red', '推红块'],
     prompt: ['Push the red cube into the yellow region.', '把红色方块推到黄色区域。'],
     why: ['The demonstrations paired red with red and yellow with yellow. This instruction changes the destination for the red cube.', '训练时只推过红块到红区、黄块到黄区。这次保留红块，把目标改成黄区。'],
     finding: ['FactoVLA pushes the red cube into yellow. π₀.₅ touches the same cube but leaves it short of the target.', '两边都接触了红块。FactoVLA 把它推入黄区，π₀.₅ 没有把它推到目标区。'],
-    moment: 5.0, frames: 101, duration: 25.05
+    moment: 5.55
   },
   'push-yellow': {
     label: ['Push yellow', '推黄块'],
     prompt: ['Push the yellow cube into the red region.', '把黄色方块推到红色区域。'],
     why: ['In training, only the red cube was pushed into red. Here the robot must push the yellow cube to that same destination.', '示范里，只有红块被推到红区。这次要把黄块推到同一个目标区。'],
     finding: ['FactoVLA pushes the yellow cube fully inside red. π₀.₅ moves it toward red but leaves part of the cube outside.', 'FactoVLA 把黄块完整推入红区。π₀.₅ 也推向了红区，但方块仍有一部分留在边界外。'],
-    moment: 6.45, frames: 130, duration: 25.05
+    moment: 6.45
   },
   cp: {
     label: ['Cheese on plate', '奶酪放到盘上'], code: 'CP', stages: 2,
@@ -214,6 +214,16 @@ const viewPlayers = all('.comparison').map(root => {
     button.onclick = () => choose(keys.find(id => groupOf(id) === button.dataset.group))
   }
   const fb = root.closest('#factobench')
+  const successBadge = find('.labels > div:first-child .ok')
+  function showFinish() {
+    if (!fb) return
+    const end = scores.fb[cases[current].task].end
+    const held = video.currentTime >= end / 20
+    const label = held ? tr(['Success · final frame','成功 · 末帧']) : tr(['Success','成功'])
+    const text = $('span', successBadge)
+    if (text.textContent !== label) text.textContent = label
+    successBadge.classList.toggle('held',held)
+  }
   for (const arrow of all('.pager button',root)) {
     arrow.onclick = () => {
       const i = keys.indexOf(current)
@@ -270,8 +280,10 @@ const viewPlayers = all('.comparison').map(root => {
     title(full,tr(['Toggle fullscreen','切换全屏']))
     title(speed,tr(['Playback speed','播放速度']))
     play.showState()
+    showFinish()
   }
   function progress() {
+    showFinish()
     const t = video.currentTime
     slider.value = t
     slider.style.setProperty('--progress', (100*t / slider.max) + '%')
@@ -302,6 +314,7 @@ const viewPlayers = all('.comparison').map(root => {
     play.sync()
   }
   video.ontimeupdate = progress
+  video.onseeked = showFinish
   function seek(seconds) {
     // With autoplay disabled there may be no media timeline until we request it.
     if (video.readyState === 0) {

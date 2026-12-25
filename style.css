@@ -666,3 +666,13 @@ dialog::backdrop{background:#030508e6;backdrop-filter:blur(12px)}
 @media(max-width:355px){
   #libero h2,:lang(zh-CN) #libero h2{font-size:1.53rem}
 }
+@media (max-width:540px){
+  #factobench .labels div{flex-direction:column;align-items:flex-start;gap:3px}
+  #factobench .labels .held{white-space:nowrap}
+}
+@media (min-width:541px) and (max-width:650px){
+  #factobench .labels .held{font-size:.69rem}
+}
+@media (max-width:360px){
+  #factobench .labels .held{font-size:.68rem}
+}

@@ -30,7 +30,7 @@ function prepareCases() {
     if(!rec.clip) continue
     const [group,c,r,b]=task.split('_')
     if(cases[rec.clip]) {
-      Object.assign(cases[rec.clip],{group,task})
+      Object.assign(cases[rec.clip],{group,task,frames:rec.end+1,duration:rec.frames/20})
       continue
     }
     const cube=colorNames[c][1], region=colorNames[r][1]
@@ -45,6 +45,9 @@ function prepareCases() {
       finding=task==='ppp_blue_red_blue'
         ? ['Both press blue. FactoVLA puts the cube in red, while π₀.₅ puts it in blue.', '双方都按下蓝钮。FactoVLA 把蓝块放进红区，π₀.₅ 把它放回蓝区。']
         : ['Both reach the requested region. Only FactoVLA completes the sequence by pressing the '+b+' button.', '两边都把方块送到指定区域。只有 FactoVLA 最后按下了指定的'+colorNames[b][1]+'色按钮。']
+      if(task==='ppp_red_red_blue'){
+        finding=['Both press the blue button. FactoVLA first places the red cube in red. π₀.₅ leaves the red cube untouched.', '双方都按下蓝钮。FactoVLA 先把红块放进红区，π₀.₅ 没有碰到红块。']
+      }
     }else if(group==='push'){
       why=['The '+c+' cube was only picked up during training. This task requires pushing it to a different color.', '训练时只抓过'+cube+'块。这一次要推着它移动，还要选对不同颜色的目标区。']
       finding=['FactoVLA pushes the cube into '+r+'. The cube remains outside the target with π₀.₅.', 'FactoVLA 把'+cube+'块推入'+region+'区，π₀.₅ 没有把方块推到位。']
@@ -52,7 +55,7 @@ function prepareCases() {
       why=c==='yellow'
         ? ['The only demonstrated action on yellow was a push. This instruction requires a grasp and lift.', '黄块在训练中只被推过。这条指令要求机器人先抓住它，再抬起来。']
         : ['Both picking '+c+' and placing in '+r+' were demonstrated, but never together.', '训练中抓过'+cube+'块，也把别的方块放到过'+region+'区。这两个要求从未一起出现。']
-      const wrong={pp_green_blue:'yellow',pp_green_red:'green',pp_red_green:'red',pp_red_yellow:'red',pp_yellow_blue:'yellow'}[task]
+      const wrong={pp_blue_green:'blue',pp_green_blue:'yellow',pp_green_red:'green',pp_red_blue:'red',pp_yellow_blue:'yellow',pp_yellow_red:'yellow'}[task]
       finding=wrong
         ? ['FactoVLA places the cube in '+r+'. π₀.₅ leaves it in '+wrong+'.', 'FactoVLA 将方块放入'+region+'区。π₀.₅ 把它放到了'+colorNames[wrong][1]+'区。']
         : ['FactoVLA completes the placement in '+r+'. π₀.₅ does not reach the requested region.', 'FactoVLA 把'+cube+'块放入'+region+'区，π₀.₅ 没有把它放入目标区。']
