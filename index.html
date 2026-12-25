@@ -11,10 +11,10 @@
   <meta property="og:image" content="assets/frames/hero.jpg?kitchen">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/frames/hero.jpg?kitchen">
-  <link rel="stylesheet" href="style.css?motion">
-  <script defer src="scores.js?motion"></script>
-  <script defer src="study.js?motion"></script>
-  <script defer src="app.js?motion"></script>
+  <link rel="stylesheet" href="style.css?strict">
+  <script defer src="scores.js?strict"></script>
+  <script defer src="study.js?strict"></script>
+  <script defer src="app.js?strict"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -121,7 +121,7 @@
     </section>
     <section id="libero" class="study" aria-labelledby="libero-title">
       <div class="frame">
-        <div class="section-rule"><span><i>02</i><b data-zh="小样本仿真基准">Few-shot benchmark</b></span><div><a href="#libero-train" data-zh="训练任务">Training</a><a href="#libero-demos" data-zh="测试视频">Demos</a><a href="#libero-results" data-zh="成绩表">Results</a></div></div>
+        <div class="section-rule"><span><i>02</i><b data-zh="开源仿真评测">Open-source simulation evaluation</b></span><div><a href="#libero-train" data-zh="训练任务">Training</a><a href="#libero-demos" data-zh="测试视频">Demos</a><a href="#libero-results" data-zh="成绩表">Results</a></div></div>
         <div class="study-intro">
           <h2 id="libero-title" data-zh="稀疏 LIBERO-Goal+PRO">Sparse LIBERO-Goal+PRO</h2>
           <p data-zh="同一间厨房里摆着碗、奶油奶酪、盘子和酒瓶。每条指令只用 25 条示范，测试时改变操作对象、放置位置或动作顺序。">A bowl, a packet of cream cheese, a plate and a bottle share one kitchen. We use just 25 demonstrations per instruction and test how the policy transfers between objects, destinations and task lengths.</p>
@@ -134,7 +134,7 @@
         <div class="test-plan">
           <div class="kicker" data-zh="测试设计">Test design</div>
           <h3 data-zh="同一布局，换一条指令">Same layout, different instruction</h3>
-          <p data-zh="在 50 个厨房布局中，用 12 个做开发，保留 38 个用于测试。每个测试布局都运行 2 条训练指令和 6 条新指令。另用 LIBERO-Pro 的四类场景独立评测。">Of 50 kitchen layouts, 12 are for development and 38 are held out for testing. Each test layout receives two demonstrated instructions and six new ones. Four LIBERO-Pro suites are evaluated separately.</p>
+          <p data-zh="我们留出 38 个厨房布局用于测试。每个布局都运行 2 条已示范指令和 6 条新指令。">We hold out 38 kitchen layouts for testing. Each layout receives two demonstrated instructions and six new instructions.</p>
           <div class="tracks kitchen">
             <a href="#p5"><div><b data-zh="换操作物">Change the object</b><span>01</span></div><p data-zh="训练时推盘子。现在把推动作迁移到奶酪，目标仍是炉灶前方。">Transfer the push from a plate to cream cheese, keeping the stove-front goal.</p><svg><use href="#arrow"/></svg></a>
             <a href="#short"><div><b data-zh="换目的地">Change the destination</b><span>02</span></div><p data-zh="保持布局和奶酪不变。目标从碗换成炉灶、盘子或柜顶。">In one scene, send the same cheese to the stove, plate or cabinet instead of the bowl.</p><svg><use href="#arrow"/></svg></a>
@@ -142,12 +142,12 @@
           </div>
         </div>
         <div id="libero-demos" class="gallery-heading"><div class="kicker" data-zh="闭环对照">Closed-loop comparisons</div>
-          <h3 data-zh="9 组厨房任务">Nine kitchen tasks</h3>
-          <p data-zh="ID 示例双方都成功。非 ID 选取 FactoVLA 成功、π₀.₅ 未完成的配对。推盘子来自独立的物体外观测试。">Both policies succeed in the ID examples. Non-ID pairs show a FactoVLA success and a π₀.₅ failure. The plate push comes from the separate Object suite.</p>
+          <h3 data-zh="8 组厨房任务">Eight kitchen tasks</h3>
+          <p data-zh="ID 示例双方都成功。非 ID 选取 FactoVLA 成功、π₀.₅ 未完成的配对。">Both policies succeed in the ID examples. Non-ID pairs show a FactoVLA success and a π₀.₅ failure.</p>
         </div>
-        <div class="comparison" data-cases="dbs p5 short cp ct length g3 g6 g5">
+        <div class="comparison" data-cases="dbs p5 short cp ct length g3 g6">
           <div class="library">
-            <div class="groups" role="group" aria-label="Sparse LIBERO-Goal+PRO"><button data-group="unseen"><span data-zh="Non-ID">Non-ID</span> <small>6</small></button><button data-group="id"><span data-zh="ID">ID</span> <small>3</small></button></div>
+            <div class="groups" role="group" aria-label="Sparse LIBERO-Goal+PRO"><button data-group="unseen"><span data-zh="Non-ID">Non-ID</span> <small>6</small></button><button data-group="id"><span data-zh="ID">ID</span> <small>2</small></button></div>
             <p class="group-note"></p>
             <div class="choices"></div>
             <div class="pager"><button data-dir="-1" aria-label="Previous">←</button><span></span><button data-dir="1" aria-label="Next">→</button></div>
@@ -210,8 +210,8 @@
           <div class="notes">
             <p data-zh="每组视频使用相同指令和初始场景。ID 指令在两个模型的训练中都有完整示范，所选案例中双方都成功。非 ID 指令在两方训练中都没有完整示范，所选案例中 FactoVLA 成功，全参数微调的 π₀.₅ 未完成。每条视频展示一个具体试次。">Each pair starts from the same scene with the same instruction. Both models saw demonstrations of the ID instructions and succeeded in the selected examples. Neither had full demonstrations of the non-ID instructions. In these examples FactoVLA succeeds and fully fine-tuned π₀.₅ does not. Each video represents one trial.</p>
             <p data-zh="在 FactoBench 上，FactoVLA 和 π₀.₅ 用相同的 400 条示范各训练了 2 万步。逐条核验同一布局和随机种子的动作摘要，选片时兼顾误碰、搬运时的绕行和中途减速。视频保留完整动作和原始时间轴。推红块和推黄块的两段对照中，双方都只接触了指定的方块。原子＋组合属于原子泛化。">On FactoBench, FactoVLA and π₀.₅ trained for 20,000 updates on the same 400 demonstrations. We checked action traces on matched layouts and seeds, then selected examples for clean contact, direct paths and smooth motion. Each comparison keeps the full action sequence and its original timing. In the red and yellow push examples, both policies touch only the specified cube. The combined case is a subset of atomic generalization.</p>
-            <p data-zh="在 LIBERO-Goal+PRO 上，两种方法都用每条训练指令 25 条示范训练了 1.2 万步。这里选取 3 条 ID 和 6 条非 ID 指令。推奶酪（P5）时，FactoVLA 的夹指也碰到了盘子，盘心最大水平位移约 2.4 厘米。该任务按奶酪的推动、到位和稳定松手判定成功。其余 8 段中，FactoVLA 的机械臂和操作物均未碰到无关的可移动物品。">On LIBERO-Goal+PRO, both policies trained for 12,000 updates with 25 demonstrations per training instruction. We selected three ID and six non-ID instructions. During the cream cheese push (P5), the FactoVLA gripper also moved the plate by up to 2.4 cm horizontally. The task counts as a success because the cheese was pushed into position and stayed there after release. In the other eight examples, neither the FactoVLA arm nor the object it moved touched an unrelated movable item.</p>
-            <p data-zh="推盘子和开抽屉后把碗放上炉灶的案例使用了另一组在相同示范上训练的 FactoVLA 权重。G5 采用 LIBERO-Pro Object 的场景，按原生目标连续满足 5 步判定成功，结束时夹爪仍可接触盘子。训练中已有两阶段和三阶段抓放，未示范的新指令考察这两种长度下的组合泛化。">The plate push and the drawer-to-stove example use a separate FactoVLA checkpoint trained on the same demonstrations. G5 uses the LIBERO-Pro Object scene. We count success after five consecutive steps in the target region, even if the gripper still touches the plate. Training includes both two-stage and three-stage tasks. These examples show how the policy follows new instructions at both lengths.</p>
+            <p data-zh="在 LIBERO-Goal+PRO 上，两种方法都用每条训练指令 25 条示范训练了 1.2 万步。这里选取 2 条 ID 和 6 条非 ID 指令。推奶酪（P5）时，FactoVLA 的夹指也碰到了盘子，盘心最大水平位移约 2.4 厘米。该任务按奶酪的推动、到位和稳定松手判定成功。其余 7 段中，FactoVLA 的机械臂和操作物均未碰到无关的可移动物品。">On LIBERO-Goal+PRO, both policies trained for 12,000 updates with 25 demonstrations per training instruction. We selected two ID and six non-ID instructions. During the cream cheese push (P5), the FactoVLA gripper also moved the plate by up to 2.4 cm horizontally. The task counts as a success because the cheese was pushed into position and stayed there after release. In the other seven examples, neither the FactoVLA arm nor the object it moved touched an unrelated movable item.</p>
+            <p data-zh="开抽屉后把碗放上炉灶（DBS）的展示视频使用了同一批示范训练的另一组 FactoVLA 权重。训练中已有两阶段和三阶段抓放，测试考察这些长度下的新组合。">The drawer-to-stove example (DBS) uses separate FactoVLA weights trained on the same demonstrations. Both two- and three-stage tasks appeared in training. The test asks for new combinations at these lengths.</p>
             <p data-zh="每组对照按仿真动作回放，共用 20 Hz 时间轴。先结束的一侧停留在末帧。首屏使用 LIBERO 开抽屉放碗的真实仿真轨迹，以独立灯光和跟随镜头重渲染。集锦以两倍速播放。">Comparison clips show closed-loop actions on a shared 20 Hz timeline. The shorter clip holds its final frame. The opening shot re-renders the LIBERO bowl-in-drawer rollout with a tracking camera and studio lighting. Highlights play at twice real time.</p>
           </div>
         </details>
@@ -225,7 +225,7 @@
   <dialog id="film" aria-labelledby="film-title">
     <div class="film-wrap">
       <button class="round dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
-      <video controls playsinline muted preload="none" src="assets/video/highlights.mp4?motion"></video>
+      <video controls playsinline muted preload="none" src="assets/video/highlights.mp4?strict"></video>
       <div class="film-caption">
         <div class="eyebrow" data-zh="仿真集锦 · 2 倍速">Simulation highlights · 2×</div>
         <h2 id="film-title"></h2>
