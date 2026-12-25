@@ -378,7 +378,7 @@ dialog::backdrop{background:#030508e6;backdrop-filter:blur(12px)}
 .study{padding-block:clamp(66px,7.8vw,128px) clamp(50px,6.6vw,110px)}
 .study+.study{background:#101114}
 .study>.frame{max-width:1216px}
-.section-rule,.section-rule>span,.section-rule>div,.tracks a div,.pager,.token,.figures{display:flex;align-items:center}
+.section-rule,.section-rule>span,.section-rule>div,.tracks a div,.pager,.token{display:flex;align-items:center}
 .section-rule{justify-content:space-between;gap:18px;border-block:1px solid #ffffff29;padding:14px 0}
 .section-rule>span{gap:14px;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem}
 .section-rule b{font-weight:560;color:#c7c8cc}
@@ -498,10 +498,16 @@ dialog::backdrop{background:#030508e6;backdrop-filter:blur(12px)}
 /* Results. All totals are weighted by rollout count. */
 .results p.result-note strong{font-weight:610;color:#ebebed}
 .results p.result-note{font-size:.96rem;max-width:67em}
-.figures{margin-block:32px;align-items:stretch;border-radius:18px;overflow:hidden;background:radial-gradient(90% 130% at 5% -15%,#3a3320,transparent 69%),#1a1c21;padding:29px 0}
-.figures>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;padding:0 clamp(18px,3vw,47px)}
+.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:32px;border-radius:18px;overflow:hidden;background:radial-gradient(90% 130% at 5% -15%,#3a3320,transparent 69%),#1a1c21;padding:29px 0}
+.figures>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;min-width:0;padding:0 clamp(18px,3vw,47px)}
 .figures>div+div{border-left:var(--line)}
-.figures span{font-size:.925rem;color:#dadbe0}
+.figures span{font-size:.925rem;color:#dadbe0;text-wrap:balance}
+.figures span:lang(zh-CN){word-break:keep-all}
+.figures span i{font-style:normal}
+.figures>div:last-child small{text-wrap:balance}
+@media(max-width:960px){
+ .figures span i{display:block;font-size:0}
+}
 .figures strong{display:block;font:590 clamp(2.25rem,4.1vw,3.85rem)/1.12 var(--head);letter-spacing:-.056em;margin:.6rem 0}
 .figures>div:first-child strong{color:var(--accent)}
 .figures small{color:#b3b5bd;font-size:.85rem;font-variant-numeric:tabular-nums}
@@ -627,8 +633,6 @@ dialog::backdrop{background:#030508e6;backdrop-filter:blur(12px)}
 @media(max-width:480px){
   .study .case-heading h3,:lang(zh-CN) .study .case-heading h3{text-wrap:pretty}
   .study .training h3{font-size:clamp(1.38rem,6vw,1.72rem)}
-  .figures>div{justify-content:flex-start}
-  .figures span{min-height:2.95em}
 }
 @media(max-width:355px){
   #libero h2,:lang(zh-CN) #libero h2{font-size:1.53rem}

@@ -11,9 +11,9 @@
   <meta property="og:image" content="assets/frames/hero.jpg?kitchen">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/frames/hero.jpg?kitchen">
-  <link rel="stylesheet" href="style.css?strict">
-  <script defer src="scores.js?strict"></script>
-  <script defer src="study.js?strict"></script>
+  <link rel="stylesheet" href="style.css?generalization">
+  <script defer src="scores.js?generalization"></script>
+  <script defer src="study.js?generalization"></script>
   <script defer src="app.js?strict"></script>
 </head>
 <body>
@@ -209,7 +209,7 @@
           <summary data-zh="演示如何筛选与回放？">How were these examples selected?</summary>
           <div class="notes">
             <p data-zh="每组视频使用相同指令和初始场景。ID 指令在两个模型的训练中都有完整示范，所选案例中双方都成功。非 ID 指令在两方训练中都没有完整示范，所选案例中 FactoVLA 成功，全参数微调的 π₀.₅ 未完成。每条视频展示一个具体试次。">Each pair starts from the same scene with the same instruction. Both models saw demonstrations of the ID instructions and succeeded in the selected examples. Neither had full demonstrations of the non-ID instructions. In these examples FactoVLA succeeds and fully fine-tuned π₀.₅ does not. Each video represents one trial.</p>
-            <p data-zh="在 FactoBench 上，FactoVLA 和 π₀.₅ 用相同的 400 条示范各训练了 2 万步。逐条核验同一布局和随机种子的动作摘要，选片时兼顾误碰、搬运时的绕行和中途减速。视频保留完整动作和原始时间轴。推红块和推黄块的两段对照中，双方都只接触了指定的方块。原子＋组合属于原子泛化。">On FactoBench, FactoVLA and π₀.₅ trained for 20,000 updates on the same 400 demonstrations. We checked action traces on matched layouts and seeds, then selected examples for clean contact, direct paths and smooth motion. Each comparison keeps the full action sequence and its original timing. In the red and yellow push examples, both policies touch only the specified cube. The combined case is a subset of atomic generalization.</p>
+            <p data-zh="在 FactoBench 上，FactoVLA 和 π₀.₅ 用相同的 400 条示范各训练了 2 万步。视频与成绩表使用了不同的 π₀.₅ 全参数微调权重。逐条核验同一布局和随机种子的动作摘要，选片时兼顾误碰、搬运时的绕行和中途减速。视频保留完整动作和原始时间轴。推红块和推黄块的两段对照中，双方都只接触了指定的方块。原子＋组合属于原子泛化。">On FactoBench, FactoVLA and π₀.₅ trained for 20,000 updates on the same 400 demonstrations. The videos and results table use different fully fine-tuned π₀.₅ checkpoints. We checked action traces on matched layouts and seeds, then selected examples for clean contact, direct paths and smooth motion. Each comparison keeps the full action sequence and its original timing. In the red and yellow push examples, both policies touch only the specified cube. The combined case is a subset of atomic generalization.</p>
             <p data-zh="在 LIBERO-Goal+PRO 上，两种方法都用每条训练指令 25 条示范训练了 1.2 万步。这里选取 2 条 ID 和 6 条非 ID 指令。推奶酪（P5）时，FactoVLA 的夹指也碰到了盘子，盘心最大水平位移约 2.4 厘米。该任务按奶酪的推动、到位和稳定松手判定成功。其余 7 段中，FactoVLA 的机械臂和操作物均未碰到无关的可移动物品。">On LIBERO-Goal+PRO, both policies trained for 12,000 updates with 25 demonstrations per training instruction. We selected two ID and six non-ID instructions. During the cream cheese push (P5), the FactoVLA gripper also moved the plate by up to 2.4 cm horizontally. The task counts as a success because the cheese was pushed into position and stayed there after release. In the other seven examples, neither the FactoVLA arm nor the object it moved touched an unrelated movable item.</p>
             <p data-zh="开抽屉后把碗放上炉灶（DBS）的展示视频使用了同一批示范训练的另一组 FactoVLA 权重。训练中已有两阶段和三阶段抓放，测试考察这些长度下的新组合。">The drawer-to-stove example (DBS) uses separate FactoVLA weights trained on the same demonstrations. Both two- and three-stage tasks appeared in training. The test asks for new combinations at these lengths.</p>
             <p data-zh="每组对照按仿真动作回放，共用 20 Hz 时间轴。先结束的一侧停留在末帧。首屏使用 LIBERO 开抽屉放碗的真实仿真轨迹，以独立灯光和跟随镜头重渲染。集锦以两倍速播放。">Comparison clips show closed-loop actions on a shared 20 Hz timeline. The shorter clip holds its final frame. The opening shot re-renders the LIBERO bowl-in-drawer rollout with a tracking camera and studio lighting. Highlights play at twice real time.</p>

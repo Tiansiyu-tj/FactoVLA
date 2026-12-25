@@ -129,17 +129,17 @@ function setupBoard(node) {
   return function draw(){
     const title = fb ? 'FactoBench' : 'LIBERO-Goal+PRO · 25-shot'
     const note = fb
-      ? tr(['32 instructions × 25 new layouts × 3 rollouts per layout. The 24 held-out instructions test new skill combinations and action–object pairs.',
-            '32 条指令，每条在 25 个新布局上各执行 3 次。其中 24 条留出指令考察新的技能组合和动作与物体的配对。'])
-      : tr(['We test two demonstrated instructions and six new instructions on each of 38 held-out layouts. Every policy uses a single checkpoint across all eight tasks.',
-            '在 38 个留出布局上分别测试 2 条已示范指令和 6 条新指令。每种方法在全部 8 题中使用同一组权重。'])
+      ? tr(['Overall covers all 32 instructions. Overall generalization covers only the 1,800 trials on the 24 instructions never demonstrated in full during training.',
+            '“总体”统计全部 32 条指令。“总体泛化”只统计训练时没有完整示范的 24 条指令，共 1,800 局。'])
+      : tr(['Overall covers all eight instructions across 38 test layouts. Overall generalization covers only the 228 trials on the six instructions never demonstrated in full during training.',
+            '“总体”统计全部 8 条指令在 38 个测试布局上的表现。“总体泛化”只统计训练时没有完整示范的 6 条指令，共 228 局。'])
     const foot = fb
-      ? tr(['Each cell shows the success rate and successful trials over all attempts. Videos use the π₀.₅ baseline with shared normalization (Shared norm).',
-            '每格列出成功率和成功局数 / 总局数。视频中的 π₀.₅ 对应共用归一化统计的 Shared norm 一行。'])
-      : tr(['Strict success requires the instructed action sequence, correct support and five stable steps after release. Three new instructions change the destination. The other three involve opening a drawer or pushing.',
-            '严格成功要求按指令顺序操作，物体正确到位且松手后连续稳定 5 步。6 条新指令中，3 条更换目的地，另 3 条涉及开屉或推动。'])
+      ? tr(['Each instruction is tested three times on each of 25 new layouts. Each cell shows the success rate and the number of successful trials out of all attempts.',
+            '每条指令在 25 个新布局上各执行 3 次。每格列出成功率和成功局数 / 总局数。'])
+      : tr(['Strict success requires the instructed action sequence, correct support and five stable steps after release. Each policy uses the same checkpoint for all eight instructions.',
+            '严格成功要求按指令顺序操作，物体正确到位且松手后连续稳定 5 步。每种方法在全部 8 条指令上使用同一组权重。'])
     const metric = tr(['Strict success rate','严格成功率'])
-    const figures = [0,2].map(i=>['FactoVLA · '+tr(labels[i]),percent(ours.wins[i],i),
+    const figures = [0,2].map(i=>['FactoVLA<i aria-hidden="true"> · </i>'+tr(labels[i]),percent(ours.wins[i],i),
       [ours.wins[i],attempts[i]].map(n=>n.toLocaleString('en-US')).join(' / ')+tr([' trials',' 局'])])
     figures.push([tr(['Overall vs. π₀.₅ Full FT','总体对比 π₀.₅ Full FT']),
       (delta>0?'+':'')+delta.toFixed(1)+'<em> pp</em>',tr(['Percentage-point difference','成功率之差（百分点）'])])
