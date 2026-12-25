@@ -69,51 +69,31 @@ function shortTask(task){
   const [type,...seq]=task.split('_')
   return tr(families[type])+' · '+seq.map(c=>tr(colorNames[c])).join(' → ')
 }
-function setupLesson(node) {
-  const fb=node.dataset.suite==='fb'
-  const keys=fb?['pp_red_red','pp_blue_blue','pp_green_green','pp_green_yellow','ppp_red_red_red','ppp_blue_blue_blue','push_red_red','push_yellow_yellow']
-               : Object.keys(goalNames).slice(0,8)
-  const video=$('video',node), toggle=$('.round',node)
-  const watcher=watchVisibility(video,toggle)
-  const list=$('.lesson-list',node)
-  let selected,buttons=[]
-  function select(key){
-    selected=key
-    const file='assets/train/'+key.toLowerCase()
-    video.poster=file+'.jpg'
-    video.src=file+'.mp4'
-    video.defaultPlaybackRate=video.playbackRate=1.5
-    watcher.reset()
-    draw()
-    watcher.sync()
+function drawTrainingTables(){
+  const factobench = ['pp_red_red','pp_blue_blue','pp_green_green','pp_green_yellow',
+    'ppp_red_red_red','ppp_blue_blue_blue','push_red_red','push_yellow_yellow']
+  const libero = ['G0','G1','G3','G4','G5','G6','G8','G9']
+  const color = (name,shape) => name
+    ? '<span class="token"><i aria-hidden="true" class="'+shape+' '+name+'"></i>'+tr(colorNames[name])+'</span>'
+    : '<span class="no-press" aria-label="'+tr(['No button','无需按键'])+'">—</span>'
+  const number = (n) => '<span class="demo-number">'+n+'</span>'
+  const table = (id,labels,rows) => {
+    const tableNode = $(id+' .task-matrix')
+    tableNode.innerHTML='<thead><tr>'+labels.map(pair=>'<th scope="col">'+tr(pair)+'</th>').join('')+
+      '</tr></thead><tbody>'+rows.join('')+'</tbody>'
   }
-  function draw(){
-    buttons.forEach((el,i)=>{
-      const key=keys[i]
-      const label=fb?shortTask(key):tr(goalNames[key])
-      el.setAttribute('aria-pressed',selected===key)
-      title(el,label)
-      el.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+
-       (fb?'<b>'+tr(families[key.split('_')[0]])+'</b><span class="combo">'+formatCombo(key)+'</span>':'<b>'+label+'</b>')+
-       '<em>'+(fb?scores.fb[key].train:25)+'×</em><svg><use href="#play"/></svg>'
-    })
-    const prompt=fb?shortTask(selected):tr(goalNames[selected])
-    $('.lesson-bottom b',node).textContent=prompt
-    $('.lesson-bottom small',node).textContent='0'+(keys.indexOf(selected)+1)+' / 08    ·    1.5×'
-    video.setAttribute('aria-label',tr(['Training demonstration. ','训练示范。'])+prompt)
-    watcher.showState()
-  }
-  for(const key of keys){
-    const button=document.createElement('button')
-    button.onclick=()=>select(key)
-    list.append(button)
-    buttons.push(button)
-  }
-  video.ontimeupdate=()=>$('.lesson-progress',node).style.transform='scaleX('+(video.currentTime/video.duration||0)+')'
-  video.onclick=()=>toggle.click()
-  video.onloadedmetadata=()=>video.playbackRate=1.5
-  select(fb?'ppp_red_red_red':'G3')
-  return draw
+  table('#factobench',[
+    ['Action','动作'],['Cube','方块'],['Region','目标区'],['Button','按钮'],['Demos','示范数']
+  ],factobench.map((task,i)=>{
+    const [action,cube,region,button]=task.split('_')
+    const count=scores.fb[task].train
+    return '<tr data-instruction="'+task+'"><th scope="row"><span class="task-index">'+String(i+1).padStart(2,'0')+'</span>'+
+      tr(families[action])+'</th><td>'+color(cube,'square')+'</td><td>'+color(region,'ring')+
+      '</td><td>'+color(button,'pin')+'</td><td><span class="quantity"><span class="quantity-bar" aria-hidden="true"><i style="width:'+(100*count/70)+'%"></i></span>'+number(count)+'</span></td></tr>'
+  }))
+  table('#libero',[
+    ['Task','编号'],['Instruction','训练指令'],['Demos','示范数']
+  ],libero.map(task=>'<tr data-instruction="'+task+'"><th scope="row">'+task+'</th><td>'+tr(goalNames[task])+'</td><td>'+number(25)+'</td></tr>'))
 }
 
 const policyNames={

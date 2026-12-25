@@ -186,7 +186,6 @@ function watchVisibility(video, toggle) {
 }
 
 prepareCases()
-const lessons = all('.training').map(setupLesson)
 const boards = all('.results').map(setupBoard)
 const motion = watchVisibility(hero, $('#motion'))
 const viewPlayers = all('.comparison').map(root => {
@@ -417,7 +416,7 @@ function localize() {
   title($('.dismiss'),tr(['Close','关闭']))
   for (const ch of chapters) title(ch.b,tr(cases[ch.id].label))
   motion.showState()
-  lessons.forEach(draw=>draw())
+  drawTrainingTables()
   boards.forEach(draw=>draw())
   viewPlayers.forEach(p => p.draw())
   menu(false)

@@ -11,10 +11,10 @@
   <meta property="og:image" content="assets/frames/hero.jpg?kitchen">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/frames/hero.jpg?kitchen">
-  <link rel="stylesheet" href="style.css?bench">
+  <link rel="stylesheet" href="style.css?matrix">
   <script defer src="scores.js"></script>
-  <script defer src="study.js"></script>
-  <script defer src="app.js?bench"></script>
+  <script defer src="study.js?matrix"></script>
+  <script defer src="app.js?matrix"></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -84,22 +84,15 @@
 
     <section id="factobench" class="study" aria-labelledby="factobench-title">
       <div class="frame">
-        <div class="section-rule"><span><i>01</i><b data-zh="自建仿真基准">Controlled benchmark</b></span><div><a href="#factobench-train" data-zh="训练示范">Training</a><a href="#factobench-demos" data-zh="测试视频">Demos</a><a href="#factobench-results" data-zh="成绩表">Results</a></div></div>
+        <div class="section-rule"><span><i>01</i><b data-zh="自建仿真基准">Controlled benchmark</b></span><div><a href="#factobench-train" data-zh="训练任务">Training</a><a href="#factobench-demos" data-zh="测试视频">Demos</a><a href="#factobench-results" data-zh="成绩表">Results</a></div></div>
         <div class="study-intro">
           <h2 id="factobench-title" data-zh="FactoBench">FactoBench</h2>
           <p data-zh="机器人能把熟悉的动作迁移到新物体上吗？我们独立指定方块、目标区和按钮的颜色，逐项改变指令，观察机器人会在哪一步出错。">Can a robot use a familiar action on a new object? We control the cube, target region and button independently, so a single change to an instruction can test a specific skill.</p>
         </div>
         <div class="training" id="factobench-train" data-suite="fb">
-          <div class="lesson-text"><div class="kicker" data-zh="训练示范">Training demonstrations</div>
-            <h3 data-zh="8 条指令，400 条示范">Eight instructions, 400 demonstrations</h3><p data-zh="训练时抓过红、蓝、绿三色方块。推动只示范红块到红区和黄块到黄区。两条带按钮的指令里，方块、放置区和按钮始终同色。">The robot picks up red, blue and green cubes. It pushes only red and yellow, each to a matching region. In the two button tasks, the cube, region and button always match.</p>
-            <div class="lesson-list" role="group" aria-label="FactoBench"></div>
-          </div>
-          <div class="lesson-screen">
-            <video muted playsinline loop preload="none"></video>
-            <div class="demo-tag"><i></i><span data-zh="训练示范">Demonstration</span></div>
-            <div class="lesson-bottom"><div><small></small><b></b></div><button class="round" aria-label="Play"><svg><use href="#play"/></svg></button></div>
-            <div class="lesson-progress"></div>
-          </div>
+          <div class="kicker" data-zh="训练任务">Training tasks</div>
+          <h3 id="factobench-train-title" data-zh="8 条指令，400 条示范">Eight instructions, 400 demonstrations</h3><p data-zh="训练时抓过红、蓝、绿三色方块。推动只示范红块到红区和黄块到黄区。两条带按钮的指令里，方块、放置区和按钮始终同色。">The robot picks up red, blue and green cubes. It pushes only red and yellow, each to a matching region. In the two button tasks, the cube, region and button always match.</p>
+          <table class="task-matrix" aria-labelledby="factobench-train-title"></table>
         </div>
         <div class="test-plan">
           <div class="kicker" data-zh="测试设计">Test design</div>
@@ -128,22 +121,15 @@
     </section>
     <section id="libero" class="study" aria-labelledby="libero-title">
       <div class="frame">
-        <div class="section-rule"><span><i>02</i><b data-zh="小样本仿真基准">Few-shot benchmark</b></span><div><a href="#libero-train" data-zh="训练示范">Training</a><a href="#libero-demos" data-zh="测试视频">Demos</a><a href="#libero-results" data-zh="成绩表">Results</a></div></div>
+        <div class="section-rule"><span><i>02</i><b data-zh="小样本仿真基准">Few-shot benchmark</b></span><div><a href="#libero-train" data-zh="训练任务">Training</a><a href="#libero-demos" data-zh="测试视频">Demos</a><a href="#libero-results" data-zh="成绩表">Results</a></div></div>
         <div class="study-intro">
           <h2 id="libero-title" data-zh="稀疏 LIBERO-Goal+PRO">Sparse LIBERO-Goal+PRO</h2>
           <p data-zh="同一间厨房里摆着碗、奶油奶酪、盘子和酒瓶。每条指令只用 25 条示范，测试时改变操作对象、放置位置或动作顺序。">A bowl, a packet of cream cheese, a plate and a bottle share one kitchen. We use just 25 demonstrations per instruction and test how the policy transfers between objects, destinations and task lengths.</p>
         </div>
         <div class="training" id="libero-train" data-suite="lb">
-          <div class="lesson-text"><div class="kicker" data-zh="训练示范">Training demonstrations</div>
-            <h3 data-zh="8 条指令，每条示范 25 次">Eight instructions, 25 examples each</h3><p data-zh="两种策略使用相同的 200 条 LIBERO-Goal 示范。机器人推过盘子，把奶酪放到过碗上，也学过开顶层抽屉把碗放进去。">Each policy trains on the same 200 LIBERO-Goal demonstrations. The robot pushes a plate, places cream cheese on a bowl and opens the top drawer to put a bowl inside.</p>
-            <div class="lesson-list" role="group" aria-label="Sparse LIBERO-Goal+PRO"></div>
-          </div>
-          <div class="lesson-screen">
-            <video muted playsinline loop preload="none"></video>
-            <div class="demo-tag"><i></i><span data-zh="训练示范">Demonstration</span></div>
-            <div class="lesson-bottom"><div><small></small><b></b></div><button class="round" aria-label="Play"><svg><use href="#play"/></svg></button></div>
-            <div class="lesson-progress"></div>
-          </div>
+          <div class="kicker" data-zh="训练任务">Training tasks</div>
+          <h3 id="libero-train-title" data-zh="8 条指令，每条示范 25 次">Eight instructions, 25 examples each</h3><p data-zh="两种策略使用相同的 200 条 LIBERO-Goal 示范。机器人推过盘子，把奶酪放到过碗上，也学过开顶层抽屉把碗放进去。">Each policy trains on the same 200 LIBERO-Goal demonstrations. The robot pushes a plate, places cream cheese on a bowl and opens the top drawer to put a bowl inside.</p>
+          <table class="task-matrix" aria-labelledby="libero-train-title"></table>
         </div>
         <div class="test-plan">
           <div class="kicker" data-zh="测试设计">Test design</div>
@@ -226,7 +212,7 @@
             <p data-zh="在 FactoBench 上，FactoVLA 和 π₀.₅ 用相同的 400 条示范各训练了 2 万步。逐条核验同一布局和随机种子的动作摘要，再按夹爪接触和末端轨迹平顺度选片。推红块和推黄块的两段对照中，双方都只接触了指定的方块。原子＋组合属于原子泛化。">On FactoBench, FactoVLA and π₀.₅ trained for 20,000 updates on the same 400 demonstrations. We checked action traces on matched layouts and seeds, then selected examples by contact and end-effector smoothness. In the red and yellow push examples, both policies touch only the specified cube. The combined case is a subset of atomic generalization.</p>
             <p data-zh="在 LIBERO-Goal+PRO 上，两种方法都用每条训练指令 25 条示范训练了 1.2 万步。这里选取 3 条 ID 和 6 条非 ID 指令。推奶酪（P5）时，FactoVLA 的夹指也碰到了盘子，盘心最大水平位移约 2.4 厘米。该任务按奶酪的推动、到位和稳定松手判定成功。其余 8 段中，FactoVLA 的机械臂和操作物均未碰到无关的可移动物品。">On LIBERO-Goal+PRO, both policies trained for 12,000 updates with 25 demonstrations per training instruction. We selected three ID and six non-ID instructions. During the cream cheese push (P5), the FactoVLA gripper also moved the plate by up to 2.4 cm horizontally. The task counts as a success because the cheese was pushed into position and stayed there after release. In the other eight examples, neither the FactoVLA arm nor the object it moved touched an unrelated movable item.</p>
             <p data-zh="推盘子和开抽屉后把碗放上炉灶的案例使用了另一组在相同示范上训练的 FactoVLA 权重。G5 采用 LIBERO-Pro Object 的场景，按原生目标连续满足 5 步判定成功，结束时夹爪仍可接触盘子。训练中已有两阶段和三阶段抓放，未示范的新指令考察这两种长度下的组合泛化。">The plate push and the drawer-to-stove example use a separate FactoVLA checkpoint trained on the same demonstrations. G5 uses the LIBERO-Pro Object scene. We count success after five consecutive steps in the target region, even if the gripper still touches the plate. Training includes both two-stage and three-stage tasks. These examples show how the policy follows new instructions at both lengths.</p>
-            <p data-zh="训练示范取自微调轨迹。每组对照按仿真动作回放，共用 20 Hz 时间轴。先结束的一侧停留在末帧。首屏使用 LIBERO 开抽屉放碗的真实仿真轨迹，以独立灯光和跟随镜头重渲染。集锦以两倍速播放。">Training clips replay demonstration trajectories. Comparison clips show closed-loop actions on a shared 20 Hz timeline. The shorter clip holds its final frame. The opening shot re-renders the LIBERO bowl-in-drawer rollout with a tracking camera and studio lighting. Highlights play at twice real time.</p>
+            <p data-zh="每组对照按仿真动作回放，共用 20 Hz 时间轴。先结束的一侧停留在末帧。首屏使用 LIBERO 开抽屉放碗的真实仿真轨迹，以独立灯光和跟随镜头重渲染。集锦以两倍速播放。">Comparison clips show closed-loop actions on a shared 20 Hz timeline. The shorter clip holds its final frame. The opening shot re-renders the LIBERO bowl-in-drawer rollout with a tracking camera and studio lighting. Highlights play at twice real time.</p>
           </div>
         </details>
         <footer>

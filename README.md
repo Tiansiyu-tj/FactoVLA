@@ -1,8 +1,8 @@
 # FactoVLA
 
-[Project website](https://tiansiyu-tj.github.io/FactoVLA/) · [中文演示](https://tiansiyu-tj.github.io/FactoVLA/?lang=zh) · [训练示范与泛化测试导览](https://tiansiyu-tj.github.io/FactoVLA/guide/)
+[Project website](https://tiansiyu-tj.github.io/FactoVLA/) · [中文演示](https://tiansiyu-tj.github.io/FactoVLA/?lang=zh) · [训练任务与泛化测试导览](https://tiansiyu-tj.github.io/FactoVLA/guide/)
 
-FactoVLA is a vision–language–action policy for robot manipulation. The site pairs recorded simulation trials and shows the training demonstrations that define each test split. The cover follows a robot placing a patterned bowl in the top drawer in LIBERO.
+FactoVLA is a vision–language–action policy for robot manipulation. The site pairs recorded simulation trials and lists the eight training instructions and demonstration counts for each benchmark. The cover follows a robot placing a patterned bowl in the top drawer in LIBERO.
 
 ## FactoBench
 
